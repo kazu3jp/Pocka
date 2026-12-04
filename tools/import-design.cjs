@@ -87,7 +87,7 @@ const vectors = {
   motifs: {},
   icon: normalize(
     fs.readFileSync(
-      path.join(root, "design/pocka-app-icon-fsticker-1024.svg"),
+      path.join(root, "design/pocka-app-icon-psticker-1024.svg"),
       "utf8",
     ),
   ),

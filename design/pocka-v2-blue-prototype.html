@@ -961,7 +961,7 @@ function Auth() {
   </>;
 
   if (view === 'welcome') return <main className="view onb auth" data-od-id="s00-welcome">
-    <header className="auth-brand" data-od-id="welcome-brand"><img src="pocka-app-icon-fsticker-1024.svg" width="40" height="40" alt="" /><b>Pocka</b><span>仲間の言葉で、強みが見つかる</span></header>
+    <header className="auth-brand" data-od-id="welcome-brand"><img src="pocka-app-icon-psticker-1024.svg" width="40" height="40" alt="" /><b>Pocka</b><span>仲間の言葉で、強みが見つかる</span></header>
     <div className="onb-body auth-welcome"><WelcomeTour /></div>
     <footer className="onb-foot auth-foot">
       <button className="btn btn-go btn-block" onClick={() => go('signup')} data-od-id="auth-to-signup">アカウントを作成</button>
@@ -1052,7 +1052,7 @@ function Onboarding() {
   const shownInterests = interests.slice(0, 5);
   return <main className="view onb" data-od-id="s01-onboarding">
     <header className="onb-head" data-od-id="onboarding-header">
-      {step > 0 ? <button className="iconbtn" onClick={() => go(step - 1)} aria-label="前のステップに戻る" data-od-id="onboarding-back"><Icon n="back" /></button> : <img className="onb-brand" src="pocka-app-icon-fsticker-1024.svg" width="40" height="40" alt="Pocka" data-od-id="onboarding-brand" />}
+      {step > 0 ? <button className="iconbtn" onClick={() => go(step - 1)} aria-label="前のステップに戻る" data-od-id="onboarding-back"><Icon n="back" /></button> : <img className="onb-brand" src="pocka-app-icon-psticker-1024.svg" width="40" height="40" alt="Pocka" data-od-id="onboarding-brand" />}
       <div className="onb-progress" role="progressbar" aria-valuemin={1} aria-valuemax={STEPS.length} aria-valuenow={step + 1} aria-label={`ステップ ${step + 1} / ${STEPS.length}：${cur.label}`} data-od-id="onboarding-progress">{STEPS.map((_, i) => <i key={i} className={i < step ? 'done' : i === step ? 'now' : ''} />)}</div>
       <span className="chip"><b>{step + 1}</b>/ {STEPS.length}</span>
     </header>
