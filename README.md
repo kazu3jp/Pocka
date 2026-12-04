@@ -1,7 +1,9 @@
 # Pocka
 
 <div align="center">
-  <strong>自分の強み、自分だけで探さない。</strong>
+  <img src="./assets/readme/hero.png" alt="Pocka - 自分の強み、自分だけで探さない。" width="100%">
+
+  <br>
   <br>
 
   <strong>仲間の言葉で、知らなかった自分の強みに出会うアプリ。</strong>
