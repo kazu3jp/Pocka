@@ -1,13 +1,8 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024">
   <rect width="1024" height="1024" fill="oklch(0.52 0.21 263)"/>
-  <g transform="translate(26 26)" fill="oklch(0.2 0.03 265)">
-    <rect transform="rotate(-3 390 510)" x="305" y="315" width="170" height="485" rx="44"/>
-    <rect transform="rotate(4 524 392)" x="300" y="215" width="448" height="354" rx="125"/>
-  </g>
-  <rect transform="rotate(-3 390 510)" x="305" y="315" width="170" height="485" rx="44" fill="oklch(0.9 0.17 98)" stroke="oklch(0.2 0.03 265)" stroke-width="28"/>
-  <g transform="rotate(4 524 392)">
-    <rect x="300" y="215" width="448" height="354" rx="125" fill="oklch(0.985 0.006 95)" stroke="oklch(0.2 0.03 265)" stroke-width="28"/>
-    <path d="M314 444h420c0 61-50 111-111 111H425c-61 0-111-50-111-111Z" fill="oklch(0.76 0.16 8)"/>
-    <rect x="456" y="324" width="172" height="126" rx="52" fill="oklch(0.52 0.21 263)" stroke="oklch(0.2 0.03 265)" stroke-width="28"/>
+  <g transform="rotate(-7 512 512)">
+    <path d="M320 735V302Q320 254 370 254H554C682 254 743 318 743 428S667 601 554 601H469V735Q469 777 425 777H365Q320 777 320 735Z M469 384V462H553Q606 462 606 423T553 384Z" transform="translate(24 27)" fill="oklch(0.2 0.03 265)" fill-rule="evenodd"/>
+    <path d="M320 735V302Q320 254 370 254H554C682 254 743 318 743 428S667 601 554 601H469V735Q469 777 425 777H365Q320 777 320 735Z M469 384V462H553Q606 462 606 423T553 384Z" fill="oklch(0.9 0.17 98)" fill-rule="evenodd" stroke="oklch(0.2 0.03 265)" stroke-width="30" stroke-linejoin="round"/>
+    <path d="M645 302Q697 331 708 381" fill="none" stroke="oklch(0.985 0.006 95)" stroke-width="23" stroke-linecap="round"/>
   </g>
 </svg>
