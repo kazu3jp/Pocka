@@ -14,7 +14,7 @@ import {
   INTERESTS,
   STRENGTH_GROUPS,
   type AvatarData,
-} from "@flocka/domain";
+} from "@pocka/domain";
 import { Avatar, Btn, C, Choice, F, LinkButton, S, Sheet, SP, T } from "./ui";
 
 // The source's paged .strength-filters: one row, 12.5px labels, 4px side padding.

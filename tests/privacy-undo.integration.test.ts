@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { ApiClientError } from "@flocka/api-client";
+import { ApiClientError } from "@pocka/api-client";
 import { createAuthRuntime } from "./helpers/auth-runtime";
 
 test("legacy privacy data migrates and stale undo cannot overwrite newer visibility or blocks", async () => {

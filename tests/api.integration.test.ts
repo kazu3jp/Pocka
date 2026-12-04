@@ -2,13 +2,13 @@ import { readFileSync } from "node:fs";
 import { createAuthRuntime } from "./helpers/auth-runtime";
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { ApiClientError, FlockaApiClient } from "@flocka/api-client";
+import { ApiClientError, PockaApiClient } from "@pocka/api-client";
 import { sampleState } from "./helpers/sample-state";
 
 test("Workers, D1, R2 and the typed client perform authenticated real operations", async () => {
   const { runtime, base, register } = await createAuthRuntime();
   try {
-    const anonymous = new FlockaApiClient(base, undefined, true);
+    const anonymous = new PockaApiClient(base, undefined, true);
     const [sessionA, sessionB, sessionC] = await Promise.all([
       register("プレイヤーA"),
       register("プレイヤーB"),

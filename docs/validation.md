@@ -347,7 +347,7 @@ Androidのネイティブモジュールは、権限の現在値を先に取得�
 
 ## 初回の案内ツアー（feat/guided-tour）
 
-- 仕様は [flocka-v2-screen-spec.md](flocka-v2-screen-spec.md) の4.15。先の「初回チュートリアル」（シート5枚）を、実際の部品を切り抜く案内式に置き換えた。旧 `TutorialSheet` とそのテスト・specは削除。
+- 仕様は [pocka-v2-screen-spec.md](pocka-v2-screen-spec.md) の4.15。先の「初回チュートリアル」（シート5枚）を、実際の部品を切り抜く案内式に置き換えた。旧 `TutorialSheet` とそのテスト・specは削除。
 - ライブラリの評価（2026-10-25、npm と GitHub を確認）: `react-native-copilot` 3.3.3 は最終公開2024-12-17、未解決issue 124件、新アーキテクチャ対応の記載なし（peer は RN >=0.60）。`react-native-spotlight-tour` 4.0.0 は更新が続くが、未解決issue #202（Expo 54＋新アーキテクチャで吹き出しが出ない）、#203（Androidで位置がずれる）、#178（Webでリサイズすると位置が狂う）があり、`react-native-responsive-dimensions` と `@floating-ui/react-native` に依存する。どちらも、タブをまたいで画面を開く・出ない部品を飛ばす・タップを下に渡さない、は自前で足す必要がある。RN 0.86／Expo 57／react-native-web／React 19.2 の全部で動くと確認できなかったため採用せず、react-native-svg も使わない小さな自前実装（暗い4枚の矩形＋枠）にした。
 - 検証済み: `npm run validate`、`npm run export:web`、`npm run export:native`、`npm run build:vrt` と `npx playwright test --ignore-snapshots`。
   - 単体（node:test）: `tests/guided-tour-steps.test.ts`（保存キー・判定・ステップの定義・飛ばし方・読み上げ文）、`tests/guided-tour-geometry.test.ts`（相対座標、測定の信頼条件、切り抜き、暗い矩形が重ならず画面を覆う、カードの配置と安全領域、指す位置）。
@@ -365,7 +365,7 @@ Androidのネイティブモジュールは、権限の現在値を先に取得�
 
 - 再現（Chromium、修正前のコードで確認）: 360×748で16文字の名前が4行・403pxの高さになる。320×568・文字1.3倍でデッキの3行が約40pxにつぶれ、扇が「強み」ラベルに16px重なる。実機の画像と同じ形で崩れた。
 - 原因: (1) 名前のサイズを `min(56, 高さ×0.14)` で決め、幅を見ていなかった。(2) OSの文字拡大（`fontScale`）は配置の後に全Textを倍にするが、`T` に上限がなく、高さだけで決めた配置が壊れた。(3) 扇のカードは幅から大きさを決めていて、領域の高さを見ていなかった。(4) プレイヤーカードは `flex:1; overflow:hidden` で、固定部分が高さを超えると下がクリップされた。(5) デッキの3行は `flex:1` で、短い画面では行がつぶれた（スクロールにするのは文字1.2倍超だけ）。
-- 修正と規則は [flocka-v2-screen-spec.md](flocka-v2-screen-spec.md) の10.1。共通部品は `components/responsive-scale.ts`（文字拡大の上限、名前のサイズ決定、扇の高さ）。
+- 修正と規則は [pocka-v2-screen-spec.md](pocka-v2-screen-spec.md) の10.1。共通部品は `components/responsive-scale.ts`（文字拡大の上限、名前のサイズ決定、扇の高さ）。
 - 検証済み:
   - 単体 `tests/responsive-scale.test.ts`（上限、収まる名前は従来サイズ、1行→2行の切り替えと最小サイズ、文字拡大での縮小、扇を捨てる境界）。
   - Chromium `e2e/visual/small-screen.spec.ts`（新しい `tiny` プロジェクト、320×568・340×640・360×640・360×748×文字1倍／1.3倍。表示前に `e2e/visual/font-scale.ts` で各要素のfont-sizeとline-heightを倍にしてOSの拡大を再現）: 横スクロールなし、文字が画面外や親にクリップされない（スクロールで届くもの・回転したカードは除く）、16文字の名前は最大2行でカード内、短い名前は1行、バナーの文字がバナー内、扇が「強み」ラベルの下・フッターの上・カード内、主要9画面と未ログイン画面。いずれも数値（`getBoundingClientRect`）で検証し、スクリーンショットの比較は使わない。

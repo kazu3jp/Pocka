@@ -1,5 +1,5 @@
 import { Hono } from "hono";
-import { pushDeviceSchema } from "@flocka/domain";
+import { pushDeviceSchema } from "@pocka/domain";
 import { ApiError, readJson, type ApiContext } from "../http";
 
 export const deviceRoutes = new Hono<ApiContext>();

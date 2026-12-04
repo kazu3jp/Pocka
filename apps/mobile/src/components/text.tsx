@@ -10,7 +10,7 @@ import {
   type TextProps,
   type TextStyle,
 } from "react-native";
-import { AV_COLORS, IC, type AvatarData } from "@flocka/domain";
+import { AV_COLORS, IC, type AvatarData } from "@pocka/domain";
 import vectors from "../vectors.json";
 import { CachedSvgXml } from "./cached-svg-xml";
 import {

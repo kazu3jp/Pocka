@@ -6,8 +6,8 @@ import {
   Response as TestResponse,
   type Request as TestRequest,
 } from "miniflare";
-import { FlockaApiClient } from "@flocka/api-client";
-import { fresh } from "@flocka/domain";
+import { PockaApiClient } from "@pocka/api-client";
+import { fresh } from "@pocka/domain";
 import { z } from "zod";
 import { testClientAddress } from "./client-address";
 
@@ -185,7 +185,7 @@ export async function createAuthRuntime(
     workers: [
       {
         config: {
-          name: "flocka-test",
+          name: "pocka-test",
           compatibilityDate: "2026-10-13",
           compatibilityFlags: ["nodejs_compat"],
           manifest: {
@@ -233,8 +233,8 @@ export async function createAuthRuntime(
                   },
                 }
               : {}),
-            DB: { type: "d1", id: "test-flocka" },
-            AI: { type: "worker" as const, worker: "flocka-ai-fake" },
+            DB: { type: "d1", id: "test-pocka" },
+            AI: { type: "worker" as const, worker: "pocka-ai-fake" },
             PR_AI_TIMEOUT_MS: { type: "json" as const, value: "1500" },
             AVATARS: { type: "r2", name: "test-avatars" },
             ALLOWED_ORIGINS: { type: "json", value: webOrigin },
@@ -248,12 +248,12 @@ export async function createAuthRuntime(
             },
             BETTER_AUTH_SECRET: {
               type: "json",
-              value: "test-only-secret-for-flocka-at-least-32-characters",
+              value: "test-only-secret-for-pocka-at-least-32-characters",
             },
             RESEND_API_KEY: { type: "json", value: "re_test_never_sent" },
             RESEND_FROM: {
               type: "json",
-              value: "Flocka <no-reply@flocka.zofax.net>",
+              value: "Pocka <no-reply@flocka.zofax.net>",
             },
           },
         },
@@ -365,7 +365,7 @@ export async function createAuthRuntime(
       },
       {
         config: {
-          name: "flocka-ai-fake",
+          name: "pocka-ai-fake",
           compatibilityDate: "2026-10-13",
           manifest: {
             mainModule: "index.js",
@@ -498,7 +498,7 @@ export async function createAuthRuntime(
       );
       assert.equal(verified.status, 200, await verified.clone().text());
       const cookie = cookieFor(verified),
-        api = new FlockaApiClient(
+        api = new PockaApiClient(
           base,
           { cookie: () => cookie, credentials: "omit" },
           true,

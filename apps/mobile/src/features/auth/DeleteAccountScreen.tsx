@@ -15,7 +15,7 @@ export function DeleteAccountScreen() {
   const callbackURL =
     Platform.OS === "web"
       ? new URL("/delete-account", window.location.origin).href
-      : "flocka://delete-account";
+      : "pocka://delete-account";
   const {
     outcome,
     cleanupError,

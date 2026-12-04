@@ -1,5 +1,5 @@
 import { useCallback, useMemo } from "react";
-import type { Piece } from "@flocka/domain";
+import type { Piece } from "@pocka/domain";
 import { useApp } from "../../store";
 import { refreshAfterWrite } from "../sync/refresh-after-write";
 import { UserFacingError } from "../sync/user-facing-error";

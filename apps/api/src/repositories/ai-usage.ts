@@ -1,4 +1,4 @@
-import { CARD_SUGGESTION_DAILY_CALLS_PER_ACCOUNT } from "@flocka/domain";
+import { CARD_SUGGESTION_DAILY_CALLS_PER_ACCOUNT } from "@pocka/domain";
 
 /** Per-account calls per UTC day. */
 export const PR_AI_DAILY_CALLS_PER_ACCOUNT = 5;

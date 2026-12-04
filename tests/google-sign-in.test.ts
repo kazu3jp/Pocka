@@ -63,11 +63,11 @@ test("browser flow errors keep the server's code so it can be reported", () => {
     /Googleログインに失敗しました（brand_new_code）/,
   );
   assert.equal(
-    oauthErrorFromUrl("flocka://auth?error=access_denied"),
+    oauthErrorFromUrl("pocka://auth?error=access_denied"),
     "access_denied",
   );
-  assert.equal(oauthErrorFromUrl("flocka://?cookie=secret"), null);
-  assert.equal(oauthErrorFromUrl("flocka://auth?error=<script>"), null);
+  assert.equal(oauthErrorFromUrl("pocka://?cookie=secret"), null);
+  assert.equal(oauthErrorFromUrl("pocka://auth?error=<script>"), null);
   assert.equal(oauthErrorFromUrl("not a url"), null);
 });
 

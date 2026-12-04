@@ -7,7 +7,7 @@ interface __BaseEnv_Env {
 	AI: Ai;
 	ALLOWED_ORIGINS: "https://api.flocka.zofax.net";
 	BETTER_AUTH_URL: "https://api.flocka.zofax.net";
-	RESEND_FROM: "Flocka <no-reply@flocka.zofax.net>";
+	RESEND_FROM: "Pocka <no-reply@flocka.zofax.net>";
 	PR_AI_MODEL: "@cf/google/gemma-4-26b-a4b-it";
 }
 declare namespace Cloudflare {

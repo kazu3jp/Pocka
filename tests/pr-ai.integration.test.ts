@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { ApiClientError } from "@flocka/api-client";
+import { ApiClientError } from "@pocka/api-client";
 import {
   buildPRAiMessages,
   DEFAULT_PR_AI_MODEL,
@@ -10,7 +10,7 @@ import {
   promptCharacters,
   reserveNeurons,
   type PRAiMessage,
-} from "@flocka/domain";
+} from "@pocka/domain";
 import {
   createAuthRuntime,
   goodAiResult,

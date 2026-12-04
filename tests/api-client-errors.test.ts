@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import { createServer, type RequestListener } from "node:http";
 import { setImmediate } from "node:timers/promises";
 import { test } from "node:test";
-import { ApiClientError, FlockaApiClient } from "@flocka/api-client";
+import { ApiClientError, PockaApiClient } from "@pocka/api-client";
 
 async function serve(handler: RequestListener) {
   const server = createServer(handler);
@@ -84,7 +84,7 @@ test("HTTP client rejects malformed responses without exposing schema or gateway
   });
   try {
     const client = (mode: string) =>
-      new FlockaApiClient(`${service.base}/${mode}`, {}, true);
+      new PockaApiClient(`${service.base}/${mode}`, {}, true);
     const invalid = "APIの応答を読み込めませんでした。もう一度お試しください";
     await rejects(client("json").getMe(), 200, "INVALID_RESPONSE", invalid);
     await rejects(client("shape").getMe(), 200, "INVALID_RESPONSE", invalid);
@@ -115,7 +115,7 @@ test("HTTP client rejects malformed responses without exposing schema or gateway
       "公開範囲が更新されています",
     );
     await rejects(
-      new FlockaApiClient(
+      new PockaApiClient(
         service.base,
         {
           cookie: async () => {
@@ -159,8 +159,8 @@ test(
       release("late-test-session");
     }, 20_000);
     try {
-      const reader = new FlockaApiClient(service.base, {}, true);
-      const waiting = new FlockaApiClient(
+      const reader = new PockaApiClient(service.base, {}, true);
+      const waiting = new PockaApiClient(
         `${service.base}/late`,
         { cookie: () => cookie },
         true,
@@ -201,7 +201,7 @@ test("public testimony paging stops when the server repeats a page", async () =>
       .end(JSON.stringify({ items: [], nextPage: 0 }));
   });
   try {
-    const client = new FlockaApiClient(service.base, {}, true);
+    const client = new PockaApiClient(service.base, {}, true);
     await rejects(
       client.publicTestimonies("player"),
       0,

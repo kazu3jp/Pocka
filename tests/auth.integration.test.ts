@@ -75,7 +75,7 @@ test("Better Auth verifies email, rejects bad credentials, rotates sessions, and
       type: "email-verification",
     });
     assert.equal(sent.status, 200, await sent.text());
-    assert.equal(f.emails[0].from, "Flocka <no-reply@flocka.zofax.net>");
+    assert.equal(f.emails[0].from, "Pocka <no-reply@flocka.zofax.net>");
     const otp = f.codeFor(email),
       wrong = otp === "000000" ? "111111" : "000000";
     assert.equal(

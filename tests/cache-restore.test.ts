@@ -7,7 +7,7 @@ import {
   restoreCachedNav,
   restoreCachedState,
   validNav,
-} from "@flocka/domain";
+} from "@pocka/domain";
 
 test("a corrupt device cache starts fresh instead of blocking startup", () => {
   for (const raw of [

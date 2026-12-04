@@ -9,7 +9,7 @@ import {
   rmSync,
   writeFileSync,
 } from "node:fs";
-import { dirname, resolve } from "node:path";
+import { dirname, resolve, sep } from "node:path";
 import { fileURLToPath } from "node:url";
 
 const workspaces = [
@@ -78,18 +78,17 @@ export function prepareRelease(sourceDirectory, targetDirectory, version) {
     target = realpathSync(targetDirectory);
   assert(
     source !== target &&
-      !target.startsWith(source + "/") &&
-      !source.startsWith(target + "/"),
+      !target.startsWith(source + sep) &&
+      !source.startsWith(target + sep),
     "Use separate source and release checkouts",
   );
   for (const checkout of [source, target]) {
-    assert.equal(
-      execFileSync("git", ["-C", checkout, "rev-parse", "--show-toplevel"], {
-        encoding: "utf8",
-      }).trim(),
-      checkout,
-      "Use a Git checkout root",
-    );
+    const gitRoot = execFileSync(
+      "git",
+      ["-C", checkout, "rev-parse", "--show-toplevel"],
+      { encoding: "utf8" },
+    ).trim();
+    assert.equal(realpathSync(gitRoot), checkout, "Use a Git checkout root");
   }
   versionParts(version);
   const current = json(target, "apps/mobile/app.json").expo.version;

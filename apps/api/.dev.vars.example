@@ -5,7 +5,7 @@ BETTER_AUTH_API_KEY=""
 RESEND_API_KEY=""
 # Set to the URL used by clients; use your LAN address for a physical device.
 BETTER_AUTH_URL="http://localhost:8787"
-RESEND_FROM="Flocka <no-reply@flocka.zofax.net>"
+RESEND_FROM="Pocka <no-reply@flocka.zofax.net>"
 # Optional: each provider is available only when BOTH fields are configured.
 GOOGLE_CLIENT_ID=""
 GOOGLE_CLIENT_SECRET=""

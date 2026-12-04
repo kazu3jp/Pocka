@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { fresh, type RemoteExchange } from "@flocka/domain";
+import { fresh, type RemoteExchange } from "@pocka/domain";
 import { createNearbyExchange } from "../apps/mobile/src/features/exchange/nearby-exchange";
 
 const id = "00112233-4455-4677-8899-aabbccddeeff";

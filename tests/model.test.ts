@@ -284,7 +284,7 @@ test("server preference replacement clears omitted draft evidence", () => {
 
 test("native deck ranking and PR match the original HTML business logic", () => {
   const source = readFileSync(
-    new URL("../design/flocka-v2-blue-prototype.html", import.meta.url),
+    new URL("../design/pocka-v2-blue-prototype.html", import.meta.url),
     "utf8",
   );
   const prototypeMissed = "const missed = p => p.guess !== p.card;";

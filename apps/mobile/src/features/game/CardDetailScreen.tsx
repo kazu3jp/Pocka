@@ -14,7 +14,7 @@ import {
   T,
   OUTLINE,
 } from "../../components/ui";
-import { wordsOf } from "@flocka/domain";
+import { wordsOf } from "@pocka/domain";
 import { useApp } from "../../store";
 
 export function CardDetail({ cardKey }: { cardKey: string }) {

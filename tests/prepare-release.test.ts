@@ -30,7 +30,7 @@ const put = (root: string, path: string, value: string | object) => {
 const read = (root: string, path: string) =>
   JSON.parse(readFileSync(join(root, path), "utf8"));
 function fixture() {
-  const directory = mkdtempSync(join(tmpdir(), "flocka-release-test-"));
+  const directory = mkdtempSync(join(tmpdir(), "pocka-release-test-"));
   const source = join(directory, "source"),
     target = join(directory, "target");
   for (const root of [source, target]) {
@@ -41,7 +41,7 @@ function fixture() {
   for (const workspace of ["", ...workspaces]) {
     const path = workspace ? `${workspace}/package.json` : "package.json";
     put(source, path, {
-      name: workspace || "flocka",
+      name: workspace || "pocka",
       version: "1.0.0",
       scripts: {
         typecheck: "tsc --noEmit",

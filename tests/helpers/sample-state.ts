@@ -1,4 +1,4 @@
-import { fresh, type Piece, type State } from "@flocka/domain";
+import { fresh, type Piece, type State } from "@pocka/domain";
 
 // Test fixture only: sample players never exist in the shipped app.
 export function sampleState(): State {

@@ -1,5 +1,5 @@
 import { useState } from "react";
-import type { PRAiDraft, State } from "@flocka/domain";
+import type { PRAiDraft, State } from "@pocka/domain";
 import { useApp } from "../../store";
 import { useAction } from "../sync/use-action";
 import { useScreenVisit } from "../sync/use-screen-visit";

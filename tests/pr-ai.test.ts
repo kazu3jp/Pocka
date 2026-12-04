@@ -18,7 +18,7 @@ import {
   reserveNeurons,
   stripReasoning,
   validatePRAiOutput,
-} from "@flocka/domain";
+} from "@pocka/domain";
 
 const testimonies = [
   { id: "a", text: "みんなの意見を整理して、分かりやすく説明してくれた" },

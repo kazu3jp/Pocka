@@ -53,7 +53,7 @@ for (const [name, hash] of [
     throw new Error(`Reference runtime changed: ${name}`);
 }
 let reference = await readFile(
-  new URL("design/flocka-v2-blue-prototype.html", root),
+  new URL("design/pocka-v2-blue-prototype.html", root),
   "utf8",
 );
 const jsx = reference.match(
@@ -97,7 +97,7 @@ const npmArguments = [
   "run",
   "export:web",
   "-w",
-  "@flocka/mobile",
+  "@pocka/mobile",
   "--",
   "--output-dir",
   "dist-vrt",

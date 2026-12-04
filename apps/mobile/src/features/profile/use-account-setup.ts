@@ -1,5 +1,5 @@
 import { useCallback, useRef } from "react";
-import type { Profile } from "@flocka/domain";
+import type { Profile } from "@pocka/domain";
 import { useApp } from "../../store";
 
 /**

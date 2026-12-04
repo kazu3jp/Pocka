@@ -106,7 +106,7 @@ export function browserFlowErrorMessage(code: string) {
   return `${known ?? "Googleログインに失敗しました"}（${code}）`;
 }
 
-/** Why the Android Google sheet ended without a token (see FlockaGoogleSignIn.types.ts). */
+/** Why the Android Google sheet ended without a token (see PockaGoogleSignIn.types.ts). */
 const GOOGLE_SHEET_MESSAGES: Record<string, string> = {
   NO_ACCOUNT:
     "この端末にGoogleアカウントがありません。端末の設定でアカウントを追加してください",

@@ -8,7 +8,7 @@
 /Users/kazu3jp/Library/Application Support/Open Design/namespaces/release-stable/data/projects/be0aff6a-207a-4d39-a5b9-e877749d4534
 ```
 
-現在の仕様書 `docs/flocka-v2-screen-spec.md` が対象として指定している `flocka-v2-blue-prototype.html` と `flocka-v2-game.css` を採用しました。OpenDesignフォルダにはREADME、ルートDESIGN.md、package.jsonはありませんでした。旧v4、Figma初期インポート、旧brand-specの淡い配色とは異なり、最新の画面は青い盤面・強みカードのゲームです。
+現在の仕様書 `docs/pocka-v2-screen-spec.md` が対象として指定している `pocka-v2-blue-prototype.html` と `pocka-v2-game.css` を採用しました。OpenDesignフォルダにはREADME、ルートDESIGN.md、package.jsonはありませんでした。旧v4、Figma初期インポート、旧brand-specの淡い配色とは異なり、最新の画面は青い盤面・強みカードのゲームです。
 
 2026-10-13の更新版には、ウェルカムの3場面ツアー、アカウント作成、メール確認、ログイン、パスワード再設定が追加されています。参照HTML・CSSと画面仕様を更新版へ同期しました。
 

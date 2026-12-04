@@ -1,6 +1,6 @@
 # Android実機でのデバッグ（USB）
 
-Flockaは独自のBluetoothモジュールを含むため、開発用ビルドを端末へインストールして使います。ここではUSB経由でMac上のAPIとMetroへ接続します。
+Pockaは独自のBluetoothモジュールを含むため、開発用ビルドを端末へインストールして使います。ここではUSB経由でMac上のAPIとMetroへ接続します。
 
 ## 1. 端末を接続する
 
@@ -17,7 +17,7 @@ adb devices -l
 このMacのNode.js 22を使い、プロジェクト直下で実行します。
 
 ```bash
-cd '/Users/kazu3jp/Desktop/技育展/project/Flocka'
+cd '/Users/kazu3jp/Desktop/技育展/project/Pocka'
 export PATH="$HOME/.nvm/versions/node/v22.22.3/bin:$PATH"
 npm run db:migrate
 npm run dev:api
@@ -35,7 +35,7 @@ npm run dev:api
 別のターミナルで実行します。JDK 21とAndroid SDKはこのMacの既存インストールを使います。
 
 ```bash
-cd '/Users/kazu3jp/Desktop/技育展/project/Flocka'
+cd '/Users/kazu3jp/Desktop/技育展/project/Pocka'
 export PATH="$HOME/.nvm/versions/node/v22.22.3/bin:$PATH"
 export JAVA_HOME='/Library/Java/JavaVirtualMachines/jdk-21.jdk/Contents/Home'
 export ANDROID_HOME="$HOME/Library/Android/sdk"
@@ -44,7 +44,7 @@ adb reverse tcp:8081 tcp:8081
 REACT_NATIVE_PACKAGER_HOSTNAME=127.0.0.1 npm run android -- --device
 ```
 
-接続した実機を選択します。ビルド・インストール後にFlockaが起動し、MetroからJavaScriptを読み込みます。`adb reverse` により、端末からの `localhost:8787` と `localhost:8081` がMacへ転送されます。MetroのホストもUSB転送先の127.0.0.1に指定しています。
+接続した実機を選択します。ビルド・インストール後にPockaが起動し、MetroからJavaScriptを読み込みます。`adb reverse` により、端末からの `localhost:8787` と `localhost:8081` がMacへ転送されます。MetroのホストもUSB転送先の127.0.0.1に指定しています。
 
 複数の端末・エミュレーターを接続している場合、`adb -s <端末ID> reverse ...` で接続先を指定してください。USBをつなぎ直した場合はreverse設定を再実行します。
 

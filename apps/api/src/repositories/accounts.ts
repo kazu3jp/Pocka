@@ -4,7 +4,7 @@ import {
   remotePlayerSchema,
   type ProfileInput,
   type RemotePlayer,
-} from "@flocka/domain";
+} from "@pocka/domain";
 import { ApiError } from "../http";
 
 export type AccountRow = {

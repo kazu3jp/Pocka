@@ -1,9 +1,7 @@
-# Flocka
+# Pocka
 
 <div align="center">
-  <img src="./assets/readme/hero.png" alt="Flocka - 自分の強み、自分だけで探さない。" width="100%">
-
-  <br>
+  <strong>自分の強み、自分だけで探さない。</strong>
   <br>
 
   <strong>仲間の言葉で、知らなかった自分の強みに出会うアプリ。</strong>
@@ -18,15 +16,11 @@
   <img src="https://img.shields.io/badge/Bluetooth_LE-0082FC?style=flat-square&logo=bluetooth&logoColor=white" alt="Bluetooth LE">
 </div>
 
-## Flockaとは
+## Pockaとは
 
-Flockaは、自分では気づけなかった強みを、実際に一緒に過ごした仲間の言葉から見つけるアプリです。
+Pockaは、自分では気づけなかった強みを、実際に一緒に過ごした仲間の言葉から見つけるアプリです。
 
-自己分析やAIだけで自己PRを作ると、材料になるのは自分で思いついた強みだけになりがちです。Flockaでは、仲間が実際に見た行動と、そのときの状況を「証言」として集めます。自分の思い込みではなく、周りの人が見つけた具体的なエピソードを、強みと自己PRの根拠にします。
-
-<p align="center">
-  <img src="./assets/readme/product-overview.png" alt="Flockaのプロダクト概要" width="100%">
-</p>
+自己分析やAIだけで自己PRを作ると、材料になるのは自分で思いついた強みだけになりがちです。Pockaでは、仲間が実際に見た行動と、そのときの状況を「証言」として集めます。自分の思い込みではなく、周りの人が見つけた具体的なエピソードを、強みと自己PRの根拠にします。
 
 ## 体験の流れ
 
@@ -88,7 +82,7 @@ Bluetoothで近くの人を見つけるか、QRコードを使ってその場で
 
 ## AIに、作り話はさせない
 
-FlockaのAIは、強みや経験をゼロから考える役ではありません。材料は、本人へ実際に届いた仲間の証言だけです。
+PockaのAIは、強みや経験をゼロから考える役ではありません。材料は、本人へ実際に届いた仲間の証言だけです。
 
 - サーバーが、本人に届いた証言と確認済みの強みをD1から読み込む
 - Workers AIが、各文に根拠となる証言番号と原文引用を付けた自己PRをJSONで返す

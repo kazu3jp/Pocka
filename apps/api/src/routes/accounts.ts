@@ -7,7 +7,7 @@ import {
   createAccountSchema,
   settingsSchema,
   LEGAL_VERSION,
-} from "@flocka/domain";
+} from "@pocka/domain";
 import { ApiError, readJson, type ApiContext } from "../http";
 import { AccountsRepository } from "../repositories/accounts";
 import { NEW_AVATAR_REFERENCE_MS } from "../services/avatar-retention";
