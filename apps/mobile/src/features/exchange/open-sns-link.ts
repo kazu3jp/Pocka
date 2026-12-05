@@ -1,5 +1,5 @@
 import { Linking } from "react-native";
-import { snsLinkUrl, type SnsLink } from "@flocka/domain";
+import { snsLinkUrl, type SnsLink } from "@pocka/domain";
 
 /**
  * Opens a self-declared SNS link. The URL is rebuilt from the validated handle,

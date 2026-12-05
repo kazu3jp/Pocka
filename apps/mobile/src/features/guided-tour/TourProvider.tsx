@@ -6,7 +6,7 @@ import React, {
   useRef,
   useState,
 } from "react";
-import type { Entry, NavState, Tab } from "@flocka/domain";
+import type { Entry, NavState, Tab } from "@pocka/domain";
 import { useApp } from "../../store";
 import { TourContext, type TourApi } from "./tour-context";
 import { TourTargetRegistry } from "./tour-registry";

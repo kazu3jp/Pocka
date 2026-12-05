@@ -4,7 +4,7 @@ import {
   snsPlatformOfProfileUrl,
   type SnsLink,
   type SnsPlatform,
-} from "@flocka/domain";
+} from "@pocka/domain";
 
 /** What the one SNS field holds, read as the person types or pastes. */
 export type SnsEntry =

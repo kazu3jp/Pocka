@@ -48,7 +48,7 @@ export function run(command, args, cwd, env) {
 export function publishToDist(built, suffix) {
   const version = readJson("apps/mobile/app.json").expo.version;
   mkdirSync(new URL("dist/", root), { recursive: true });
-  const output = new URL(`dist/flocka-${version}-${suffix}`, root);
+  const output = new URL(`dist/pocka-${version}-${suffix}`, root);
   copyFileSync(built, output);
   const sha256 = createHash("sha256")
     .update(readFileSync(output))

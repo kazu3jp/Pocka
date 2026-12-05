@@ -301,12 +301,12 @@ export const syncSchema = z.object({
 });
 export type RemoteSnapshot = z.infer<typeof syncSchema>;
 export const inviteQR = (code: string) =>
-  `flocka://exchange?code=${encodeURIComponent(code)}`;
+  `pocka://exchange?code=${encodeURIComponent(code)}`;
 export function parseInviteQR(value: string): string | null {
   try {
     const url = new URL(value);
     if (
-      url.protocol !== "flocka:" ||
+      (url.protocol !== "pocka:" && url.protocol !== "flocka:") ||
       url.hostname !== "exchange" ||
       url.pathname !== "" ||
       url.searchParams.size !== 1

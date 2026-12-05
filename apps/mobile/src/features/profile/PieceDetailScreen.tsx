@@ -16,7 +16,7 @@ import {
   T,
   InlineError,
 } from "../../components/ui";
-import { CARDS, allPieces, wordsOf, type Piece } from "@flocka/domain";
+import { CARDS, allPieces, wordsOf, type Piece } from "@pocka/domain";
 import { useApp } from "../../store";
 import { useTestimonyActions } from "./use-testimony-actions";
 import { VISIBILITY_CHOICES } from "./settings-view-model";

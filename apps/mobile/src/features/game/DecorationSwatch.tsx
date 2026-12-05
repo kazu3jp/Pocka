@@ -2,7 +2,7 @@ import React from "react";
 import { View, type ViewStyle } from "react-native";
 import Svg, { Path } from "react-native-svg";
 import { CachedSvgXml } from "../../components/cached-svg-xml";
-import { bareCard, type DecoData } from "@flocka/domain";
+import { bareCard, type DecoData } from "@pocka/domain";
 import { C, T } from "../../components/ui";
 import { CardPattern } from "../../components/cards";
 import vectors from "../../vectors.json";

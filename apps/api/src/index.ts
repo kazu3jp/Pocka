@@ -32,6 +32,7 @@ app.use("*", async (c, next) => {
   if (
     origin &&
     !allowed.includes(origin) &&
+    !origin.startsWith("pocka://") &&
     !origin.startsWith("flocka://") &&
     !isDashboardRequest(c.env, c.req.path, origin)
   )
@@ -56,6 +57,7 @@ app.use(
       "Authorization",
       "expo-origin",
       "x-skip-oauth-proxy",
+      "X-Pocka-Account",
       "X-Flocka-Account",
       "X-Visitor-Id",
       "X-Request-Id",
@@ -68,7 +70,7 @@ app.use(
 );
 app.get("/health", async (c) => {
   await c.env.DB.prepare("SELECT 1").first();
-  return c.json({ status: "ok", service: "flocka-api" });
+  return c.json({ status: "ok", service: "pocka-api" });
 });
 app.get("/auth/config", (c) =>
   c.json({ providers: Object.keys(socialProviders(c.env)) }),

@@ -20,7 +20,7 @@ import Svg, {
   RadialGradient,
   Stop,
 } from "react-native-svg";
-import { ART_COLORS, type Card } from "@flocka/domain";
+import { ART_COLORS, type Card } from "@pocka/domain";
 import { C, F, OUTLINE } from "./theme";
 import { T } from "./text";
 import { SquishPressable } from "./motion";

@@ -1,6 +1,6 @@
 import React, { Activity, useState } from "react";
 import { View } from "react-native";
-import type { Entry, NavState, Tab } from "@flocka/domain";
+import type { Entry, NavState, Tab } from "@pocka/domain";
 import { S } from "../../components/ui";
 import { ScreenVisible } from "../../components/screen-focus";
 import { ScreenEntrance, type ScreenEnter } from "../../components/motion";

@@ -4,7 +4,7 @@ import {
   snsLinkDisplay,
   snsLinkUrl,
   type SnsLink,
-} from "@flocka/domain";
+} from "@pocka/domain";
 import { C, F, T } from "../../components/ui";
 import { SnsIcon } from "../../components/sns-icon";
 import { useApp } from "../../store";

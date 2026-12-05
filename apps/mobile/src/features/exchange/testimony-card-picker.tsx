@@ -1,5 +1,5 @@
 import { Pressable, View } from "react-native";
-import { CARDS, SELF_OPTIONS } from "@flocka/domain";
+import { CARDS, SELF_OPTIONS } from "@pocka/domain";
 import { CachedSvgXml } from "../../components/cached-svg-xml";
 import { C, F, OUTLINE, S, T } from "../../components/ui";
 import vectors from "../../vectors.json";

@@ -54,7 +54,7 @@ export const CAMERA_PERMISSION_COPY: Record<
   },
   settings: {
     message:
-      "カメラの許可が拒否されています。端末の設定でFlockaのカメラを許可してから、この画面に戻ってください。",
+      "カメラの許可が拒否されています。端末の設定でPockaのカメラを許可してから、この画面に戻ってください。",
     button: "設定を開く",
   },
   error: {

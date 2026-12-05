@@ -1,4 +1,4 @@
-import type { Piece, RequestRecord } from "@flocka/domain";
+import type { Piece, RequestRecord } from "@pocka/domain";
 
 /** What each visibility of a received testimony means, as shown wherever it is chosen. */
 export const VISIBILITY_CHOICES: readonly [

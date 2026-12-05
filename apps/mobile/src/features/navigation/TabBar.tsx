@@ -4,7 +4,7 @@ import {
   SafeAreaView,
   useSafeAreaInsets,
 } from "react-native-safe-area-context";
-import type { Tab } from "@flocka/domain";
+import type { Tab } from "@pocka/domain";
 import { C, F, Icon, LAYOUT, SP, T } from "../../components/ui";
 import {
   MOTION_EASE,

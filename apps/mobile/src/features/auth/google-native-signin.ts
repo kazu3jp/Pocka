@@ -1,6 +1,6 @@
 import { Platform } from "react-native";
 import { getRandomBytes } from "expo-crypto";
-import NativeGoogleSignIn from "../../../modules/flocka-google-signin/src/FlockaGoogleSignInModule";
+import NativeGoogleSignIn from "../../../modules/pocka-google-signin/src/PockaGoogleSignInModule";
 import { UserFacingError } from "../sync/user-facing-error";
 import { googleSheetErrorMessage } from "./auth-error-message";
 import { GOOGLE_WEB_CLIENT_ID } from "./google-config";
@@ -30,7 +30,7 @@ export async function requestGoogleIdToken(): Promise<{
   if (!NativeGoogleSignIn || !GOOGLE_WEB_CLIENT_ID) {
     // Logcat line for the operator: the build lacks what the sheet needs.
     console.warn(
-      `[auth] native Google sign-in is not configured: ${NativeGoogleSignIn ? "EXPO_PUBLIC_GOOGLE_WEB_CLIENT_ID was not set at build time" : "the FlockaGoogleSignIn module is missing from this build"}`,
+      `[auth] native Google sign-in is not configured: ${NativeGoogleSignIn ? "EXPO_PUBLIC_GOOGLE_WEB_CLIENT_ID was not set at build time" : "the PockaGoogleSignIn module is missing from this build"}`,
     );
     throw new UserFacingError(
       "このアプリのGoogleログインの設定が不足しています。運営にお問い合わせください",

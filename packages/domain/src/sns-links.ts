@@ -1,7 +1,7 @@
 import { z } from "zod";
 
 /**
- * Links on the profile card are self-declared. Flocka never verifies
+ * Links on the profile card are self-declared. Pocka never verifies
  * ownership. A service link is never stored as a free-form URL: only a
  * per-service handle is kept, and the URL is rebuilt from a fixed https
  * template. The person's own website is the one free URL, kept only as a

@@ -47,11 +47,12 @@ export function createAuth(
   let verificationDeliveryError: Error | undefined;
   let deletionDeliveryError: Error | undefined;
   return betterAuth({
-    appName: "Flocka",
+    appName: "Pocka",
     baseURL: env.BETTER_AUTH_URL,
     secret: env.BETTER_AUTH_SECRET,
     trustedOrigins: [
       ...allowedOrigins(env),
+      "pocka://",
       "flocka://",
       ...(env.BETTER_AUTH_API_KEY?.trim() ? [DASHBOARD_ORIGIN] : []),
     ],
@@ -222,7 +223,7 @@ export function createAuth(
             });
           }
           const isApp =
-            target.protocol === "flocka:" &&
+            (target.protocol === "pocka:" || target.protocol === "flocka:") &&
             target.host === "delete-account" &&
             target.pathname === "";
           const isWeb =

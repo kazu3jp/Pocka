@@ -37,7 +37,8 @@ export const requireSession = createMiddleware<ApiContext>(async (c, next) => {
       "ACCOUNT_DELETION_PENDING",
       "アカウントの削除を処理中です",
     );
-  const expectedAccount = c.req.header("X-Flocka-Account");
+  const expectedAccount =
+    c.req.header("X-Pocka-Account") ?? c.req.header("X-Flocka-Account");
   if (expectedAccount && expectedAccount !== session.user.id)
     throw new ApiError(
       401,

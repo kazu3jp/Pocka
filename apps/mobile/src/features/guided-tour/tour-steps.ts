@@ -2,7 +2,7 @@
  * What the guided tour says, where it points, and when it is shown. Pure data
  * and decisions only: storage lives in use-first-launch-tour.ts, measuring in
  * tour-geometry.ts / tour-measure.ts, drawing in TourOverlay.tsx. The steps
- * follow docs/flocka-v2-screen-spec.md section 4.15.
+ * follow docs/pocka-v2-screen-spec.md section 4.15.
  */
 
 /** One key per install. The version lets a future rewrite show it again. */

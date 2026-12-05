@@ -6,7 +6,7 @@ import {
 import { expoClient } from "@better-auth/expo/client";
 import * as SecureStore from "expo-secure-store";
 import { Platform } from "react-native";
-import { FlockaApiClient, type ApiClientError } from "@flocka/api-client";
+import { PockaApiClient, type ApiClientError } from "@pocka/api-client";
 import {
   authErrorMessage,
   googleExchangeErrorMessage,
@@ -26,7 +26,7 @@ function makeAuthClient(baseURL: string) {
         user: { termsAccepted: { type: "boolean", required: false } },
       }),
       expoClient({
-        scheme: "flocka",
+        scheme: "pocka",
         storagePrefix: "flocka-auth",
         storage: SecureStore,
         disableCache: true,
@@ -61,7 +61,7 @@ export function getApiClient(
 ) {
   if (!API_URL)
     throw new UserFacingError("EXPO_PUBLIC_API_URLを設定してください");
-  return new FlockaApiClient(
+  return new PockaApiClient(
     API_URL,
     Platform.OS === "web"
       ? { credentials: "include", accountId, onSessionFailure }

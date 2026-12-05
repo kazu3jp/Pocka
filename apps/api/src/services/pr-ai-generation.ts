@@ -21,7 +21,7 @@ import {
   type PRAiDraft,
   type PRAiMessage,
   type PRAiRefusal,
-} from "@flocka/domain";
+} from "@pocka/domain";
 import { ApiError } from "../http";
 import {
   AiUsageRepository,

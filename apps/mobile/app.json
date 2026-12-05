@@ -1,9 +1,12 @@
 {
   "expo": {
-    "name": "Flocka",
+    "name": "Pocka",
     "slug": "flocka",
-    "version": "1.0.1",
-    "scheme": "flocka",
+    "version": "1.1.0",
+    "scheme": [
+      "pocka",
+      "flocka"
+    ],
     "orientation": "portrait",
     "userInterfaceStyle": "light",
     "ios": {
