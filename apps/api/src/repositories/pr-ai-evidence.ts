@@ -1,4 +1,4 @@
-import { PR_AI_MAX_TESTIMONIES, type PRAiTestimony } from "@flocka/domain";
+import { PR_AI_MAX_TESTIMONIES, type PRAiTestimony } from "@pocka/domain";
 import { noBlockBetween } from "./exchanges";
 
 type EvidenceRow = {

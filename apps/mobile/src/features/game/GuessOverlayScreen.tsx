@@ -33,7 +33,7 @@ import {
   optionsFor,
   wordsOf,
   type State,
-} from "@flocka/domain";
+} from "@pocka/domain";
 import { useSheetFeedback } from "../../components/feedback";
 import { useAppWidth, useModalFrame } from "../../components/app-frame";
 import { cardHeightInRow } from "../../components/responsive-scale";

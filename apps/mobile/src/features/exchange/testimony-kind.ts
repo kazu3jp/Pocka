@@ -1,4 +1,4 @@
-import type { Connection } from "@flocka/domain";
+import type { Connection } from "@pocka/domain";
 
 /**
  * The two kinds of testimony the server keeps, as one form: the first one

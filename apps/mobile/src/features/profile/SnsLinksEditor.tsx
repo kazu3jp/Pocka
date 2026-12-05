@@ -7,7 +7,7 @@ import {
   snsLinkDisplay,
   type SnsLink,
   type SnsPlatform,
-} from "@flocka/domain";
+} from "@pocka/domain";
 import {
   Btn,
   C,

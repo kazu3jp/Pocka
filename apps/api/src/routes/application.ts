@@ -6,7 +6,7 @@ import {
   settingsSchema,
   syncSchema,
   createExchangeSchema,
-} from "@flocka/domain";
+} from "@pocka/domain";
 import { ApiError, readJson, type ApiContext } from "../http";
 import { AccountsRepository } from "../repositories/accounts";
 import { ExchangesRepository } from "../repositories/exchanges";

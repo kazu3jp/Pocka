@@ -1,6 +1,6 @@
 {
-  "name": "flocka",
-  "version": "1.0.1",
+  "name": "pocka",
+  "version": "1.1.0",
   "private": true,
   "workspaces": [
     "apps/mobile",
@@ -12,15 +12,15 @@
     "node": ">=22.13.0"
   },
   "scripts": {
-    "dev:api": "npm run dev -w @flocka/api",
-    "ios": "npm run ios -w @flocka/mobile",
-    "android": "npm run android -w @flocka/mobile --",
-    "db:migrate": "npm run db:migrate -w @flocka/api",
-    "export:web": "npm run export:web -w @flocka/mobile --",
-    "export:native": "npm run export:native -w @flocka/mobile --",
+    "dev:api": "npm run dev -w @pocka/api",
+    "ios": "npm run ios -w @pocka/mobile",
+    "android": "npm run android -w @pocka/mobile --",
+    "db:migrate": "npm run db:migrate -w @pocka/api",
+    "export:web": "npm run export:web -w @pocka/mobile --",
+    "export:native": "npm run export:native -w @pocka/mobile --",
     "apk:android": "node tools/build-apk.mjs",
     "ipa:ios": "node tools/build-ipa.mjs",
-    "build:api": "npm run build -w @flocka/api",
+    "build:api": "npm run build -w @pocka/api",
     "typecheck": "npm run typecheck --workspaces --if-present",
     "validate": "npm run typecheck && npm run build:api && npm run export:native"
   },

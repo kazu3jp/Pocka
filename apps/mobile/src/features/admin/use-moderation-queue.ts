@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useState } from "react";
-import type { ModerationCursor, PendingModeration } from "@flocka/domain";
+import type { ModerationCursor, PendingModeration } from "@pocka/domain";
 import { useApp } from "../../store";
 import { useAction } from "../sync/use-action";
 

@@ -37,7 +37,7 @@ import {
   tabSelectResetsStack,
   type ScreenId,
   type Tab,
-} from "@flocka/domain";
+} from "@pocka/domain";
 import { useApp, useAppStatus } from "../store";
 
 /** Toasts read their own status so showing one does not redraw the screen. */

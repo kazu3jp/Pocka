@@ -1,4 +1,4 @@
-import type { Profile } from "@flocka/domain";
+import type { Profile } from "@pocka/domain";
 
 type ProfileEdit = { profile: Profile; self: string[] };
 

@@ -19,7 +19,7 @@ import {
 } from "../../components/ui";
 import { useAppWidth } from "../../components/app-frame";
 import { fitDisplayName } from "../../components/responsive-scale";
-import { inviteQR, parseInviteQR } from "@flocka/domain";
+import { inviteQR, parseInviteQR } from "@pocka/domain";
 import { useApp } from "../../store";
 import { UserFacingError } from "../sync/user-facing-error";
 import {
@@ -127,7 +127,7 @@ export function Scan() {
       const sameVisit = startVisit();
       const code = parseInviteQR(value);
       if (!code)
-        throw new UserFacingError("Flockaの交換用QRを読み取ってください");
+        throw new UserFacingError("Pockaの交換用QRを読み取ってください");
       opened = await startExchange(code, sameVisit);
     }).finally(() => {
       if (opened) return;

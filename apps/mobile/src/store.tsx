@@ -23,7 +23,7 @@ import {
 } from "./features/sync/cached-preferences";
 import { getApiClient } from "./features/auth/client";
 import { useAuth } from "./features/auth/provider";
-import { ApiClientError, sessionFailureKind } from "@flocka/api-client";
+import { ApiClientError, sessionFailureKind } from "@pocka/api-client";
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import {
   useGlobalSearchParams,
@@ -61,7 +61,7 @@ import {
   type Profile,
   type Preferences,
   type RemotePlayer,
-} from "@flocka/domain";
+} from "@pocka/domain";
 
 export const routeFor = (entry: Entry): Href => ({
   pathname: "/[page]",
@@ -983,11 +983,11 @@ export function Provider({
 }
 export function useApp() {
   const context = useContext(Context);
-  if (!context) throw new Error("Flocka Provider is missing");
+  if (!context) throw new Error("Pocka Provider is missing");
   return context;
 }
 export function useAppStatus() {
   const context = useContext(StatusContext);
-  if (!context) throw new Error("Flocka Provider is missing");
+  if (!context) throw new Error("Pocka Provider is missing");
   return context;
 }

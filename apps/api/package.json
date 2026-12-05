@@ -1,6 +1,6 @@
 {
-  "name": "@flocka/api",
-  "version": "1.0.1",
+  "name": "@pocka/api",
+  "version": "1.1.0",
   "private": true,
   "scripts": {
     "dev": "wrangler dev --local --port 8787",
@@ -13,7 +13,7 @@
     "@better-auth/drizzle-adapter": "1.7.7",
     "@better-auth/expo": "1.7.7",
     "@better-auth/infra": "^0.4.22",
-    "@flocka/domain": "*",
+    "@pocka/domain": "*",
     "better-auth": "1.7.7",
     "drizzle-orm": "0.45.4",
     "hono": "^4.0.0",

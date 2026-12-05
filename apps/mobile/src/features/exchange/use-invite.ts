@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { AppState } from "react-native";
 import { useScreenFocused } from "../../components/screen-focus";
-import { INVITE_LIFETIME_MS } from "@flocka/domain";
+import { INVITE_LIFETIME_MS } from "@pocka/domain";
 import { useApp } from "../../store";
 import { userFacingError } from "../sync/user-facing-error";
 

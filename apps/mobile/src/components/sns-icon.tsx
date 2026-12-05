@@ -1,5 +1,5 @@
 import { memo } from "react";
-import type { SnsPlatform } from "@flocka/domain";
+import type { SnsPlatform } from "@pocka/domain";
 import { CachedSvgXml } from "./cached-svg-xml";
 import { Icon } from "./text";
 import vectors from "../vectors.json";

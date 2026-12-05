@@ -14,11 +14,11 @@ import {
   Avatar,
 } from "../../components/ui";
 import { StaggerItem } from "../../components/motion";
-import type { RemotePlayer } from "@flocka/domain";
-import { ApiClientError } from "@flocka/api-client";
+import type { RemotePlayer } from "@pocka/domain";
+import { ApiClientError } from "@pocka/api-client";
 import { useApp } from "../../store";
-import Nearby from "../../../modules/flocka-nearby/src/FlockaNearbyModule";
-import type { NearbyErrorCode } from "../../../modules/flocka-nearby/src/FlockaNearby.types";
+import Nearby from "../../../modules/pocka-nearby/src/PockaNearbyModule";
+import type { NearbyErrorCode } from "../../../modules/pocka-nearby/src/PockaNearby.types";
 import { useInvite } from "./use-invite";
 import { useAction } from "../sync/use-action";
 import { userFacingError } from "../sync/user-facing-error";

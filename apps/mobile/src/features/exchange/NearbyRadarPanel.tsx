@@ -1,6 +1,6 @@
 import React from "react";
 import { View } from "react-native";
-import type { AvatarData } from "@flocka/domain";
+import type { AvatarData } from "@pocka/domain";
 import { Avatar, C, LAYOUT, SP, T } from "../../components/ui";
 import { PulseDot } from "./PulseDot";
 import { RadarRipple } from "./RadarRipple";

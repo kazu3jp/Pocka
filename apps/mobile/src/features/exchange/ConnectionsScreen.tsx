@@ -1,6 +1,6 @@
 import React, { useMemo, useState } from "react";
 import { Pressable, View } from "react-native";
-import type { Connection } from "@flocka/domain";
+import type { Connection } from "@pocka/domain";
 import {
   Board,
   Btn,

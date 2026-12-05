@@ -10,7 +10,7 @@ import {
   promptCharacters,
   reserveNeurons,
   type CardSuggestion,
-} from "@flocka/domain";
+} from "@pocka/domain";
 import { ApiError } from "../http";
 import { AiUsageRepository } from "../repositories/ai-usage";
 import {

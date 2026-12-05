@@ -1,4 +1,4 @@
-import { ApiClientError } from "@flocka/api-client";
+import { ApiClientError } from "@pocka/api-client";
 
 export const OFFLINE_MESSAGE =
   "通信できませんでした。通信環境を確認して、もう一度お試しください";

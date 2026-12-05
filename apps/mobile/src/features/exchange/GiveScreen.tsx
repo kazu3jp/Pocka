@@ -15,7 +15,7 @@ import {
   InlineError,
 } from "../../components/ui";
 import { CachedSvgXml } from "../../components/cached-svg-xml";
-import { CARDS, summarize } from "@flocka/domain";
+import { CARDS, summarize } from "@pocka/domain";
 import { PopIn } from "../../components/motion";
 import { useApp } from "../../store";
 import { useConfirmation } from "../../components/pickers";

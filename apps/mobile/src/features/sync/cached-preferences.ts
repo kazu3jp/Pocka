@@ -1,4 +1,4 @@
-import type { Preferences } from "@flocka/domain";
+import type { Preferences } from "@pocka/domain";
 import { sameData } from "./same-data";
 
 /** The last preferences this device knows the server accepted, and their revision. */

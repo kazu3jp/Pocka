@@ -3,7 +3,7 @@ import { useScreenVisit } from "../sync/use-screen-visit";
 import React, { useState } from "react";
 import { CardPicker, InterestsPicker } from "../../components/pickers";
 import { View } from "react-native";
-import { CARDS, type Profile } from "@flocka/domain";
+import { CARDS, type Profile } from "@pocka/domain";
 import {
   Avatar,
   C,
