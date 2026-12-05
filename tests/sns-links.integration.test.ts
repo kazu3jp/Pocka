@@ -1,14 +1,14 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { ApiClientError } from "@flocka/api-client";
-import type { Profile } from "@flocka/domain";
+import { ApiClientError } from "@pocka/api-client";
+import type { Profile } from "@pocka/domain";
 import { createAuthRuntime } from "./helpers/auth-runtime";
 
 type Runtime = Awaited<ReturnType<typeof createAuthRuntime>>;
 type Player = Awaited<ReturnType<Runtime["register"]>>;
 
 const links = [
-  { platform: "x", value: "flocka_app" },
+  { platform: "x", value: "pocka_app" },
   { platform: "github", value: "kazu3jp" },
 ] as const;
 
@@ -136,14 +136,14 @@ test("the server rejects links that are not a valid handle for the platform", as
     for (const bad of [
       [{ platform: "x", value: "javascript:alert(1)" }],
       [{ platform: "x", value: "https://evil.example/a" }],
-      [{ platform: "x", value: "@flocka_app" }],
-      [{ platform: "mastodon", value: "flocka" }],
+      [{ platform: "x", value: "@pocka_app" }],
+      [{ platform: "mastodon", value: "pocka" }],
       [{ platform: "x", value: "a", extra: "https://evil.example" }],
       [
         { platform: "x", value: "abc" },
         { platform: "x", value: "def" },
       ],
-      "https://x.com/flocka_app",
+      "https://x.com/pocka_app",
     ])
       await assert.rejects(attempt(bad), rejected, JSON.stringify(bad));
     await assert.rejects(
@@ -168,10 +168,10 @@ test("links to services no longer offered are removed by the migration", async (
   try {
     const owner = await f.register("見せる人");
     const legacy = [
-      { platform: "x", value: "flocka_app" },
-      { platform: "instagram", value: "flocka.app" },
+      { platform: "x", value: "pocka_app" },
+      { platform: "instagram", value: "pocka.app" },
       { platform: "github", value: "kazu3jp" },
-      { platform: "line", value: "flocka01" },
+      { platform: "line", value: "pocka01" },
     ];
     await f.db
       .prepare("UPDATE accounts SET sns_links_json = ? WHERE id = ?")

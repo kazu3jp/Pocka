@@ -2,7 +2,7 @@ import { useScreenFocusEffect } from "../../components/screen-focus";
 import { useCallback, useRef, useState } from "react";
 import { Platform, Share } from "react-native";
 import { copyText } from "../clipboard/copy-text";
-import { resolvePRDocument } from "@flocka/domain";
+import { resolvePRDocument } from "@pocka/domain";
 import { useApp } from "../../store";
 import { useAction } from "../sync/use-action";
 

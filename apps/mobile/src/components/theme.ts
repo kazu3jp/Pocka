@@ -1,6 +1,6 @@
 import { Platform, StyleSheet } from "react-native";
 
-import { COLORS } from "@flocka/domain";
+import { COLORS } from "@pocka/domain";
 
 export const C = {
   blue: COLORS.blue,

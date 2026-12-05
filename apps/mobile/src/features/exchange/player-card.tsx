@@ -2,7 +2,7 @@ import React, { useEffect, useMemo, useState } from "react";
 import { ParagraphSkeleton } from "../../components/loading";
 import { View } from "react-native";
 import { Avatar, C, LinkButton, S, T, Sheet } from "../../components/ui";
-import { bareCard, type Card, type PublicTestimony } from "@flocka/domain";
+import { bareCard, type Card, type PublicTestimony } from "@pocka/domain";
 import { useApp } from "../../store";
 import { PlayerSurface } from "./player-surface";
 import { SnsLinkList } from "./SnsLinkList";

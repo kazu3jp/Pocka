@@ -5,7 +5,7 @@
 //   npm run eval:pr-ai -- --models @cf/a/b,@cf/c/d
 // The credentials are read from the environment only and are never stored.
 import { pathToFileURL } from "node:url";
-import * as domainModule from "@flocka/domain";
+import * as domainModule from "@pocka/domain";
 
 // tsx exposes the TypeScript package as CommonJS, so named imports through its
 // re-exports are not statically visible; read them from the namespace instead.

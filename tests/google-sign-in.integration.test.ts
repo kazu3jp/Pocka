@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { FlockaApiClient } from "@flocka/api-client";
-import { fresh } from "@flocka/domain";
+import { PockaApiClient } from "@pocka/api-client";
+import { fresh } from "@pocka/domain";
 import {
   createAuthRuntime,
   TEST_GOOGLE_CLIENT_ID,
@@ -58,7 +58,7 @@ test("native Google sign-in: the web client's ID token signs in, a new user must
     };
     assert.equal(body.user.email, "google.user@example.test");
     assert.equal(body.user.termsAccepted, false);
-    const api = new FlockaApiClient(
+    const api = new PockaApiClient(
       f.base,
       { cookie: () => cookie, credentials: "omit" },
       true,
@@ -156,13 +156,13 @@ const startBrowserFlow = async (f: Runtime) => {
       "Content-Type": "application/json",
       "cf-connecting-ip": nextIp(),
       // What the Expo client sends instead of Origin.
-      "expo-origin": "flocka://",
+      "expo-origin": "pocka://",
       "x-skip-oauth-proxy": "true",
     },
     body: JSON.stringify({
       provider: "google",
-      callbackURL: "flocka://",
-      errorCallbackURL: "flocka://auth",
+      callbackURL: "pocka://",
+      errorCallbackURL: "pocka://auth",
     }),
   });
   assert.equal(response.status, 200, await response.clone().text());
@@ -210,14 +210,14 @@ test("browser Google flow from the app: the custom scheme is trusted and success
     const done = await callback(f, `code=abc&state=${state}`, cookie);
     assert.equal(done.status, 302);
     const location = new URL(done.headers.get("location")!);
-    assert.equal(location.protocol, "flocka:");
+    assert.equal(location.protocol, "pocka:");
     assert.match(location.searchParams.get("cookie") ?? "", /session_token/);
   } finally {
     await f.runtime.dispose();
   }
 });
 
-test("browser Google flow failures come back to the app as flocka://auth?error=<code>", async () => {
+test("browser Google flow failures come back to the app as pocka://auth?error=<code>", async () => {
   const f = await createAuthRuntime({ googleCredentials: true });
   try {
     const failures: [string, string, () => void][] = [
@@ -236,7 +236,7 @@ test("browser Google flow failures come back to the app as flocka://auth?error=<
       const failed = await callback(f, `${query}&state=${state}`, cookie);
       assert.equal(failed.status, 302);
       const location = new URL(failed.headers.get("location")!);
-      assert.equal(`${location.protocol}//${location.host}`, "flocka://auth");
+      assert.equal(`${location.protocol}//${location.host}`, "pocka://auth");
       assert.equal(location.searchParams.get("error"), code);
       // The redirect may carry the expired state cookie, never a session.
       assert.doesNotMatch(

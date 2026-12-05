@@ -3,10 +3,10 @@ import { createServer } from "node:http";
 import { test } from "node:test";
 import {
   ApiClientError,
-  FlockaApiClient,
+  PockaApiClient,
   sessionFailureKind,
-} from "@flocka/api-client";
-import { fresh, preferencesOf, type Preferences } from "@flocka/domain";
+} from "@pocka/api-client";
+import { fresh, preferencesOf, type Preferences } from "@pocka/domain";
 import {
   authErrorMessage,
   parseRetryAfter,
@@ -77,7 +77,7 @@ test("the API client reports a rejected session before throwing it", async () =>
   const address = server.address();
   assert.ok(address && typeof address !== "string");
   const reported: string[] = [];
-  const api = new FlockaApiClient(
+  const api = new PockaApiClient(
     `http://127.0.0.1:${address.port}`,
     { onSessionFailure: (error) => reported.push(error.code) },
     true,

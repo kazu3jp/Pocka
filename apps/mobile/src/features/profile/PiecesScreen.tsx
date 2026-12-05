@@ -19,7 +19,7 @@ import {
   wordsOf,
   type Piece,
   type State,
-} from "@flocka/domain";
+} from "@pocka/domain";
 import { useApp } from "../../store";
 import { usePullRefresh } from "../refresh/use-pull-refresh";
 

@@ -1,5 +1,5 @@
 import type { createAuthRuntime } from "../../tests/helpers/auth-runtime";
-import { AV_COLORS, type SnsLink } from "@flocka/domain";
+import { AV_COLORS, type SnsLink } from "@pocka/domain";
 
 type Runtime = Awaited<ReturnType<typeof createAuthRuntime>>;
 export type Scenario = "onboarding" | "empty" | "collected";

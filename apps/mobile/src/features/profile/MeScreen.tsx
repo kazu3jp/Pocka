@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { Platform, Pressable, Switch, View } from "react-native";
-import { SNS_PLATFORM_LABELS, type LegalTitle } from "@flocka/domain";
+import { SNS_PLATFORM_LABELS, type LegalTitle } from "@pocka/domain";
 import {
   Avatar,
   Board,

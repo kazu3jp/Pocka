@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { ApiClientError } from "@flocka/api-client";
-import { CARD_SUGGESTION_DAILY_CALLS_PER_ACCOUNT } from "@flocka/domain";
+import { ApiClientError } from "@pocka/api-client";
+import { CARD_SUGGESTION_DAILY_CALLS_PER_ACCOUNT } from "@pocka/domain";
 import { createAuthRuntime } from "./helpers/auth-runtime";
 
 const answer = (content: string) => ({

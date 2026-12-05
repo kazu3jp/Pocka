@@ -2,7 +2,7 @@ import { Easing, Platform } from "react-native";
 
 /**
  * Timings and easings come from the original design's CSS: `--ease` and
- * `--pop` in flocka-v2-game.css, the 0.1s press transition, `slideUp`,
+ * `--pop` in pocka-v2-game.css, the 0.1s press transition, `slideUp`,
  * `toastIn` (.22s) and `flash` (.5s). Interactions stay under 250ms.
  */
 export const MOTION_MS = {

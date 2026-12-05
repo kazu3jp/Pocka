@@ -4,7 +4,7 @@ import type { Locator, Page } from "@playwright/test";
 import { TOUR_SPOTLIGHT_PADDING } from "../../apps/mobile/src/features/guided-tour/tour-geometry";
 import { TOUR_STEPS } from "../../apps/mobile/src/features/guided-tour/tour-steps";
 
-const TITLE = /^Flockaの使い方/;
+const TITLE = /^Pockaの使い方/;
 const TOTAL = TOUR_STEPS;
 /** How far the cut-out may differ from the target's box plus the ring padding. */
 const TOLERANCE = 3;

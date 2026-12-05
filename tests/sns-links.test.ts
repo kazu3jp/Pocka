@@ -9,25 +9,25 @@ import {
   snsLinkUrl,
   snsLinksSchema,
   type SnsPlatform,
-} from "@flocka/domain";
+} from "@pocka/domain";
 
 const accepted: [SnsPlatform, string, string][] = [
-  ["x", "@flocka_app", "flocka_app"],
-  ["x", "https://twitter.com/flocka_app", "flocka_app"],
-  ["x", "https://x.com/flocka_app/", "flocka_app"],
-  ["x", "x.com/flocka_app", "flocka_app"],
+  ["x", "@pocka_app", "pocka_app"],
+  ["x", "https://twitter.com/pocka_app", "pocka_app"],
+  ["x", "https://x.com/pocka_app/", "pocka_app"],
+  ["x", "x.com/pocka_app", "pocka_app"],
   ["github", "https://github.com/kazu3jp", "kazu3jp"],
   ["github", "kazu3jp", "kazu3jp"],
-  ["zenn", "https://zenn.dev/flocka", "flocka"],
-  ["zenn", "@flocka", "flocka"],
-  ["qiita", "https://qiita.com/flocka-app", "flocka-app"],
-  ["note", "note.com/flocka_app/", "flocka_app"],
-  ["bluesky", "@Flocka.bsky.social", "flocka.bsky.social"],
-  ["bluesky", "flocka", "flocka.bsky.social"],
-  ["bluesky", "https://bsky.app/profile/flocka.dev", "flocka.dev"],
-  ["website", "flocka.dev", "https://flocka.dev/"],
-  ["website", "https://www.flocka.dev/about", "https://www.flocka.dev/about"],
-  ["website", "http://flocka.dev/", "http://flocka.dev/"],
+  ["zenn", "https://zenn.dev/pocka", "pocka"],
+  ["zenn", "@pocka", "pocka"],
+  ["qiita", "https://qiita.com/pocka-app", "pocka-app"],
+  ["note", "note.com/pocka_app/", "pocka_app"],
+  ["bluesky", "@Pocka.bsky.social", "pocka.bsky.social"],
+  ["bluesky", "pocka", "pocka.bsky.social"],
+  ["bluesky", "https://bsky.app/profile/pocka.dev", "pocka.dev"],
+  ["website", "pocka.dev", "https://pocka.dev/"],
+  ["website", "https://www.pocka.dev/about", "https://www.pocka.dev/about"],
+  ["website", "http://pocka.dev/", "http://pocka.dev/"],
 ];
 
 test("handles, the service's own profile URLs and websites normalize to one value", () => {
@@ -41,12 +41,12 @@ test("dangerous schemes, other hosts and non-profile paths are rejected", () => 
     ["x", "JaVaScRiPt:alert(1)"],
     ["x", "data:text/html,<script>alert(1)</script>"],
     ["x", "file:///etc/passwd"],
-    ["x", "flocka://exchange?code=x"],
-    ["x", "https://evil.example/flocka_app"],
-    ["x", "https://x.com.evil.example/flocka_app"],
-    ["x", "https://user:pass@x.com/flocka_app"],
-    ["x", "https://x.com:8443/flocka_app"],
-    ["x", "https://x.com/flocka_app/status/1"],
+    ["x", "pocka://exchange?code=x"],
+    ["x", "https://evil.example/pocka_app"],
+    ["x", "https://x.com.evil.example/pocka_app"],
+    ["x", "https://user:pass@x.com/pocka_app"],
+    ["x", "https://x.com:8443/pocka_app"],
+    ["x", "https://x.com/pocka_app/status/1"],
     ["x", "https://x.com/home"],
     ["x", "https://twitter.com/intent/tweet"],
     ["x", "@name with space"],
@@ -59,20 +59,20 @@ test("dangerous schemes, other hosts and non-profile paths are rejected", () => 
     ["github", "a".repeat(40)],
     ["github", "https://github.com/orgs"],
     ["zenn", "https://zenn.dev/articles"],
-    ["zenn", "https://zenn.dev/flocka/articles/abc"],
+    ["zenn", "https://zenn.dev/pocka/articles/abc"],
     ["qiita", "https://qiita.com/items"],
-    ["note", "https://x.com/flocka_app"],
+    ["note", "https://x.com/pocka_app"],
     ["bluesky", "https://bsky.app/search"],
     ["bluesky", "bad_name.bsky.social"],
     ["website", "javascript:alert(1)"],
     ["website", "data:text/html,hi"],
-    ["website", "ftp://flocka.dev"],
-    ["website", "https://user:pass@flocka.dev"],
-    ["website", "https://flocka.dev:8443"],
+    ["website", "ftp://pocka.dev"],
+    ["website", "https://user:pass@pocka.dev"],
+    ["website", "https://pocka.dev:8443"],
     ["website", "http://localhost/"],
     ["website", "https://127.0.0.1/"],
     ["website", "https://github.com/kazu3jp"],
-    ["website", `https://flocka.dev/${"a".repeat(300)}`],
+    ["website", `https://pocka.dev/${"a".repeat(300)}`],
     ["x", `https://x.com/${"a".repeat(300)}`],
   ];
   for (const [platform, input] of rejected)
@@ -81,27 +81,27 @@ test("dangerous schemes, other hosts and non-profile paths are rejected", () => 
 
 test("opened URLs are rebuilt from a fixed https template, or the canonical website", () => {
   assert.equal(
-    snsLinkUrl({ platform: "x", value: "flocka_app" }),
-    "https://x.com/flocka_app",
+    snsLinkUrl({ platform: "x", value: "pocka_app" }),
+    "https://x.com/pocka_app",
   );
   assert.equal(
-    snsLinkUrl({ platform: "bluesky", value: "flocka.bsky.social" }),
-    "https://bsky.app/profile/flocka.bsky.social",
+    snsLinkUrl({ platform: "bluesky", value: "pocka.bsky.social" }),
+    "https://bsky.app/profile/pocka.bsky.social",
   );
   assert.equal(
-    snsLinkUrl({ platform: "website", value: "https://flocka.dev/" }),
-    "https://flocka.dev/",
+    snsLinkUrl({ platform: "website", value: "https://pocka.dev/" }),
+    "https://pocka.dev/",
   );
   // Stale or tampered cached values never produce a URL.
-  assert.equal(snsLinkUrl({ platform: "x", value: "@flocka_app" }), null);
+  assert.equal(snsLinkUrl({ platform: "x", value: "@pocka_app" }), null);
   assert.equal(snsLinkUrl({ platform: "x", value: "javascript:1" }), null);
   assert.equal(
     snsLinkUrl({ platform: "website", value: "javascript:alert(1)" }),
     null,
   );
-  assert.equal(snsLinkUrl({ platform: "website", value: "flocka.dev" }), null);
+  assert.equal(snsLinkUrl({ platform: "website", value: "pocka.dev" }), null);
   assert.equal(
-    snsLinkUrl({ platform: "evil" as SnsPlatform, value: "flocka" }),
+    snsLinkUrl({ platform: "evil" as SnsPlatform, value: "pocka" }),
     null,
   );
   for (const platform of ["x", "zenn", "qiita", "note", "github"] as const)
@@ -113,31 +113,31 @@ test("opened URLs are rebuilt from a fixed https template, or the canonical webs
 
 test("a website shows without https:// and reads back to the same URL", () => {
   for (const value of [
-    "https://flocka.dev/",
-    "https://flocka.dev/about/",
-    "https://flocka.dev/a?b=1#c",
-    "http://flocka.dev/",
+    "https://pocka.dev/",
+    "https://pocka.dev/about/",
+    "https://pocka.dev/a?b=1#c",
+    "http://pocka.dev/",
   ]) {
     const shown = snsLinkDisplay({ platform: "website", value });
     assert.equal(normalizeSnsHandle("website", shown), value, shown);
   }
   assert.equal(
-    snsLinkDisplay({ platform: "website", value: "https://flocka.dev/" }),
-    "flocka.dev",
+    snsLinkDisplay({ platform: "website", value: "https://pocka.dev/" }),
+    "pocka.dev",
   );
 });
 
 test("stored links must be canonical, unique per service and limited", () => {
   assert.equal(
-    snsLinkSchema.safeParse({ platform: "x", value: "flocka_app" }).success,
+    snsLinkSchema.safeParse({ platform: "x", value: "pocka_app" }).success,
     true,
   );
   for (const link of [
-    { platform: "x", value: "https://x.com/flocka_app" },
-    { platform: "x", value: "@flocka_app" },
-    { platform: "x", value: "flocka_app", url: "https://evil.example" },
-    { platform: "instagram", value: "flocka" },
-    { platform: "website", value: "flocka.dev" },
+    { platform: "x", value: "https://x.com/pocka_app" },
+    { platform: "x", value: "@pocka_app" },
+    { platform: "x", value: "pocka_app", url: "https://evil.example" },
+    { platform: "instagram", value: "pocka" },
+    { platform: "website", value: "pocka.dev" },
   ])
     assert.equal(snsLinkSchema.safeParse(link).success, false);
   assert.equal(

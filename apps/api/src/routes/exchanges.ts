@@ -1,5 +1,5 @@
 import { Hono } from "hono";
-import { createExchangeSchema, meetingContextSchema } from "@flocka/domain";
+import { createExchangeSchema, meetingContextSchema } from "@pocka/domain";
 import { hashToken, randomToken } from "../auth";
 import { ApiError, readJson, type ApiContext } from "../http";
 import {

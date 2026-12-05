@@ -3,7 +3,7 @@ import { test } from "node:test";
 import {
   buildCardSuggestionMessages,
   parseCardSuggestion,
-} from "@flocka/domain";
+} from "@pocka/domain";
 import {
   testimonyKind,
   testimonyTextMax,

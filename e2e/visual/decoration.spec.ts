@@ -1,4 +1,4 @@
-import { DECO } from "@flocka/domain";
+import { DECO } from "@pocka/domain";
 import { test, expect } from "./test";
 import {
   capture,

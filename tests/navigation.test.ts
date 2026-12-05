@@ -5,7 +5,7 @@ import {
   navigationForRoute,
   tabSelectResetsStack,
   validNav,
-} from "@flocka/domain";
+} from "@pocka/domain";
 
 test("external routes select their tab and preserve valid back history", () => {
   const initial = initNav();

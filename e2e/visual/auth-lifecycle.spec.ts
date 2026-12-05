@@ -194,7 +194,7 @@ test("email signup, onboarding, logout and password reset", async ({
         messages
           .slice()
           .reverse()
-          .find((message) => message.subject === "Flocka：アカウント削除の確認")
+          .find((message) => message.subject === "Pocka：アカウント削除の確認")
           ?.text.match(/https?:\/\/[^\s]+/)?.[0] ?? "";
       return deletionLink;
     })

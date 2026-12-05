@@ -4,7 +4,7 @@ import {
   remoteTestimonySchema,
   type CreateTestimony,
   type TestimonyPatch,
-} from "@flocka/domain";
+} from "@pocka/domain";
 import { noBlockBetween } from "./exchanges";
 
 /**

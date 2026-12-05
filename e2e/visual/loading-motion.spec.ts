@@ -30,7 +30,7 @@ test("the launch cover shows a turning spinner while the deck loads", async ({
   const cover = page.getByTestId("launch-cover");
   await expect(cover).toBeVisible();
   await expect(cover).toHaveAccessibleName("デッキを読み込み中");
-  await expect(cover.getByText("Flocka", { exact: true })).toBeVisible();
+  await expect(cover.getByText("Pocka", { exact: true })).toBeVisible();
   await expect(page.getByText("デッキを読み込み中")).toHaveCount(0);
   await expect(page.getByTestId("spinner")).toBeVisible();
   const first = await spinnerTransform(page);

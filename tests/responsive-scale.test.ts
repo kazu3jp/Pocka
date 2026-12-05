@@ -26,7 +26,7 @@ test("the system font scale is capped and never shrinks text", () => {
 
 test("kana and kanji count as a full em, Latin as less", () => {
   assert.equal(displayTextEm("テスト太郎"), 5);
-  assert.ok(displayTextEm("Flocka") < 6);
+  assert.ok(displayTextEm("Pocka") < 6);
 });
 
 test("a name that fits keeps the size the layout asked for", () => {

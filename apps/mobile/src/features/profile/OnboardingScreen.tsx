@@ -1,6 +1,6 @@
 import { LegalDocument } from "../auth/LegalDocument";
 import { useAuth } from "../auth/provider";
-import type { LegalTitle } from "@flocka/domain";
+import type { LegalTitle } from "@pocka/domain";
 import { useCallback, useState } from "react";
 import { Pressable, ScrollView, Switch, View } from "react-native";
 import {
@@ -32,7 +32,7 @@ import {
   SNS_PLATFORM_LABELS,
   bareCard,
   snsLinkDisplay,
-} from "@flocka/domain";
+} from "@pocka/domain";
 import { useApp } from "../../store";
 import { userFacingError } from "../sync/user-facing-error";
 import { useBackStep } from "../navigation/use-back-step";

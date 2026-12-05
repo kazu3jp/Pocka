@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { test } from "node:test";
-import { ApiClientError } from "@flocka/api-client";
+import { ApiClientError } from "@pocka/api-client";
 import { createAuthRuntime } from "./helpers/auth-runtime";
 
 type Runtime = Awaited<ReturnType<typeof createAuthRuntime>>;

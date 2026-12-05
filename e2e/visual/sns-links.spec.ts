@@ -70,9 +70,9 @@ test("pasting a profile URL adds that service, and a bare name asks which servic
   await expect(add).toBeDisabled();
   await capture(page, "sns-editor-error");
   // A profile URL names its service and is saved as it is added.
-  await field.fill("https://x.com/flocka_app");
+  await field.fill("https://x.com/pocka_app");
   await expect(editor.getByTestId("sns-entry-preview")).toContainText(
-    "@flocka_app",
+    "@pocka_app",
   );
   await add.click();
   await expect(field).toHaveValue("");
@@ -87,7 +87,7 @@ test("pasting a profile URL adds that service, and a bare name asks which servic
   await expect(
     editor.getByRole("button", { name: "GitHubを削除", exact: true }),
   ).toBeVisible();
-  await field.fill("flocka.dev/about");
+  await field.fill("pocka.dev/about");
   await add.click();
   await expect(
     editor.getByRole("button", { name: "Webサイトを削除", exact: true }),
@@ -95,14 +95,14 @@ test("pasting a profile URL adds that service, and a bare name asks which servic
   await capture(page, "sns-editor");
   await page.goto("/exchange");
   await expect(
-    page.getByRole("button", { name: "X @flocka_app", exact: true }),
+    page.getByRole("button", { name: "X @pocka_app", exact: true }),
   ).toBeVisible();
   await expect(
     page.getByRole("button", { name: "GitHub kazu3jp", exact: true }),
   ).toBeVisible();
   await expect(
     page.getByRole("button", {
-      name: "Webサイト flocka.dev/about",
+      name: "Webサイト pocka.dev/about",
       exact: true,
     }),
   ).toBeVisible();

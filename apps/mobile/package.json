@@ -1,5 +1,5 @@
 {
-  "name": "@flocka/mobile",
+  "name": "@pocka/mobile",
   "version": "1.0.0",
   "main": "expo-router/entry",
   "dependencies": {
@@ -7,8 +7,8 @@
     "@better-auth/infra": "0.4.22",
     "@expo-google-fonts/dela-gothic-one": "^0.4.1",
     "@expo-google-fonts/zen-kaku-gothic-new": "^0.4.2",
-    "@flocka/api-client": "*",
-    "@flocka/domain": "*",
+    "@pocka/api-client": "*",
+    "@pocka/domain": "*",
     "@react-native-async-storage/async-storage": "2.2.0",
     "better-auth": "1.7.7",
     "expo": "~57.0.30",

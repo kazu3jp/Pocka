@@ -8,11 +8,11 @@ const { renderToStaticMarkup } = require("react-dom/server");
 const { transformSync } = require("@babel/core");
 const root = path.resolve(__dirname, "..");
 const source = fs.readFileSync(
-  path.join(root, "design/flocka-v2-blue-prototype.html"),
+  path.join(root, "design/pocka-v2-blue-prototype.html"),
   "utf8",
 );
 const css = fs.readFileSync(
-  path.join(root, "design/flocka-v2-game.css"),
+  path.join(root, "design/pocka-v2-game.css"),
   "utf8",
 );
 function rgb(l, c, h) {
@@ -87,7 +87,7 @@ const vectors = {
   motifs: {},
   icon: normalize(
     fs.readFileSync(
-      path.join(root, "design/flocka-app-icon-fsticker-1024.svg"),
+      path.join(root, "design/pocka-app-icon-psticker-1024.svg"),
       "utf8",
     ),
   ),

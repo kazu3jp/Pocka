@@ -1,6 +1,6 @@
 import React from "react";
 import { View } from "react-native";
-import type { PRAiDraft } from "@flocka/domain";
+import type { PRAiDraft } from "@pocka/domain";
 import { Btn, C, F, Sheet, T } from "../../components/ui";
 
 /** Preview of an AI-written draft. Nothing is saved until the user adopts it. */

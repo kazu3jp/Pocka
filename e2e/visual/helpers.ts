@@ -13,7 +13,7 @@ type LayoutDimension = "x" | "y" | "width" | "height";
 
 /**
  * `skip` leaves out a dimension that an intentional, documented deviation
- * changes (docs/flocka-v2-screen-spec.md section 10); the rest stay exact.
+ * changes (docs/pocka-v2-screen-spec.md section 10); the rest stay exact.
  */
 export async function compareLayout(
   pairs: {

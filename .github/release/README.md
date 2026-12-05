@@ -14,6 +14,14 @@ GitHubの **Actions → Prepare release PR → Run workflow** を開き、ブラ
 
 GitHub Actionsが標準トークンで作ったPRでは、通常のpush/pull_requestワークフローが起動しません。このため、このActions自身がdevとrelease候補の検証・書き出しを完了させます。実行ログとPRに記録された元コミットを確認できます。
 
+## Pockaへの切り替え
+
+`pocka://` の認証リンクと `X-Pocka-Account` ヘッダーを受け付けるWorkerを先に配布し、その後にWebとiOS・Androidを更新します。新しいWorkerは旧アプリの認証リンクとヘッダーも受け付けます。新しいアプリで旧交換QRを読み取れますが、新しい交換QRを読み取るには相手側も更新が必要です。
+
+既存ユーザーのアプリ内データ・ログイン・通知を引き継ぐため、iOS/AndroidのアプリID、EAS/Firebaseのプロジェクト、端末の保存キーは既存の値を使用します。APIドメインと問い合わせ・送信元アドレス、Worker・D1・R2も既存の本番設定を使います。
+
+## ローカル実行
+
 ローカルで同じ候補を作る場合（別のcheckoutが必要）:
 
 ```sh

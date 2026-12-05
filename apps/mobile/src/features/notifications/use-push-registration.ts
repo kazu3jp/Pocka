@@ -4,7 +4,7 @@ import * as Device from "expo-device";
 import * as Notifications from "expo-notifications";
 import { useEffect } from "react";
 import { Platform } from "react-native";
-import type { FlockaApiClient } from "@flocka/api-client";
+import type { PockaApiClient } from "@pocka/api-client";
 import { UserFacingError, userFacingError } from "../sync/user-facing-error";
 import { createDeviceTokenChangeFilter } from "./device-token-change";
 import { parsePendingTokens } from "./pending-tokens";
@@ -42,7 +42,7 @@ async function rememberPendingUnregister(accountId: string, token: string) {
 
 /** Retry removing tokens left registered by an earlier failure. */
 async function retryPendingUnregisters(
-  api: FlockaApiClient,
+  api: PockaApiClient,
   accountId: string,
 ) {
   const pending = await pendingUnregisters(accountId);
@@ -71,7 +71,7 @@ async function retryPendingUnregisters(
 }
 
 async function registerPush(
-  api: FlockaApiClient,
+  api: PockaApiClient,
   accountId: string,
   requestPermission = true,
 ) {
@@ -116,7 +116,7 @@ async function registerPush(
   return token;
 }
 
-async function unregisterPush(api: FlockaApiClient, accountId: string) {
+async function unregisterPush(api: PockaApiClient, accountId: string) {
   const token = await storedPushToken(accountId);
   if (token) await api.unregisterPushDevice(token);
   await AsyncStorage.removeItem(deviceKey(accountId));
@@ -141,7 +141,7 @@ function serializeDevice<T>(
   return pending;
 }
 export function enablePush(
-  api: FlockaApiClient,
+  api: PockaApiClient,
   accountId: string,
   requestPermission = true,
 ) {
@@ -149,7 +149,7 @@ export function enablePush(
     registerPush(api, accountId, requestPermission),
   );
 }
-export function disablePush(api: FlockaApiClient, accountId: string) {
+export function disablePush(api: PockaApiClient, accountId: string) {
   return serializeDevice(accountId, () => unregisterPush(api, accountId));
 }
 
@@ -159,7 +159,7 @@ export function disablePush(api: FlockaApiClient, accountId: string) {
  * the same account is active here; it is never reported as removed.
  */
 export function leavePushDevice(
-  api: FlockaApiClient,
+  api: PockaApiClient,
   accountId: string,
   deferOnFailure: boolean,
 ): Promise<"none" | "unregistered" | "deferred"> {
@@ -181,7 +181,7 @@ export function leavePushDevice(
 
 /** Refresh only a device whose owner explicitly enabled notifications. */
 export function usePushRegistration(
-  api: FlockaApiClient,
+  api: PockaApiClient,
   accountId: string,
   enabled: boolean,
   onError: (message: string) => void,

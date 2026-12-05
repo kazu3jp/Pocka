@@ -9,7 +9,7 @@
 | `BETTER_AUTH_SECRET`               | 少なくとも32文字の固有のシークレット。環境ごとに別の値                                                   |
 | `BETTER_AUTH_URL`                  | Workersの外部URL。本番はHTTPS                                                                            |
 | `RESEND_API_KEY`                   | Resendの送信権限を持つAPIキー                                                                            |
-| `RESEND_FROM`                      | `Flocka <no-reply@flocka.zofax.net>`                                                                     |
+| `RESEND_FROM`                      | `Pocka <no-reply@flocka.zofax.net>`                                                                     |
 | `ALLOWED_ORIGINS`                  | Webフロントの完全なオリジンをカンマ区切りで設定                                                          |
 | `EXPO_PUBLIC_API_URL`              | Expo側のWorkers接続先。秘密情報は入れない                                                                |
 | `EXPO_PUBLIC_GOOGLE_WEB_CLIENT_ID` | Androidでは必須。アプリ内Googleログイン用のウェブクライアントID（公開値）。`apps/mobile/eas.json` の `build.base.env` に置き、`npm run apk:android` は未設定だとビルドしない |
@@ -47,13 +47,13 @@ OAuthプロバイダーに登録するリダイレクトURI:
 https://<Workersのホスト>/api/auth/callback/google
 ```
 
-Expoの戻り先は `flocka://` です。安定したschemeを持つ開発ビルドを使ってください。Expo Goの `exp://` を本番用の許可オリジンへ追加しません。
+Expoの戻り先は `pocka://` です。安定したschemeを持つ開発ビルドを使ってください。Expo Goの `exp://` を本番用の許可オリジンへ追加しません。
 
 GoogleのローカルWeb開発では `http://localhost:8787/api/auth/callback/google` を登録します。Googleの資格情報を用意していないため、実際のOAuth通信は未検証です。
 
 ### ブラウザ方式の失敗の見え方
 
-ブラウザ（Custom Tab）方式は `errorCallbackURL`（Android・iOSは `flocka://auth`、Webは `<オリジン>/auth`）を指定しています。指定しないと、失敗したときにBetter Authが自分のエラーページを開いたままにし、アプリには何も返りません。現在は、失敗が `?error=<コード>` としてアプリへ戻り、日本語の説明と末尾のコード（例：`（invalid_code）`）を表示します。アプリのコードは [google-sign-in.ts](../apps/mobile/src/features/auth/google-sign-in.ts)、文言は [auth-error-message.ts](../apps/mobile/src/features/auth/auth-error-message.ts) です。
+ブラウザ（Custom Tab）方式は `errorCallbackURL`（Android・iOSは `pocka://auth`、Webは `<オリジン>/auth`）を指定しています。指定しないと、失敗したときにBetter Authが自分のエラーページを開いたままにし、アプリには何も返りません。現在は、失敗が `?error=<コード>` としてアプリへ戻り、日本語の説明と末尾のコード（例：`（invalid_code）`）を表示します。アプリのコードは [google-sign-in.ts](../apps/mobile/src/features/auth/google-sign-in.ts)、文言は [auth-error-message.ts](../apps/mobile/src/features/auth/auth-error-message.ts) です。
 
 次の失敗はアプリに戻らず、Googleの画面または端末のブラウザ上に表示されます。画面の文言をそのまま報告してください。
 
@@ -64,7 +64,7 @@ GoogleのローカルWeb開発では `http://localhost:8787/api/auth/callback/go
 | Googleの画面 `Error 401: invalid_client`              | `GOOGLE_CLIENT_ID` / `GOOGLE_CLIENT_SECRET` が別のクライアントの値、または削除・再生成済み                                            |
 | アプリへ戻り `（invalid_code）`                       | シークレット不一致、またはトークン交換時のリダイレクトURI不一致。Workersのログに `Failed to validate authorization code` 系の行が出る |
 | アプリへ戻り `（state_mismatch）` / `state_not_found` | ブラウザ→APIで状態Cookieを保持できていない（別ブラウザへ切り替わった、Cookie遮断など）                                                |
-| ブラウザで `flocka://` が開けない                     | 端末にアプリが無い、または別のアプリが同じschemeを持つ                                                                                |
+| ブラウザで `pocka://` が開けない                     | 端末にアプリが無い、または別のアプリが同じschemeを持つ                                                                                |
 
 ### Androidのネイティブ（アプリ内）Googleログイン
 

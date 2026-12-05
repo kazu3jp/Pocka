@@ -1,6 +1,6 @@
 import React from "react";
 import { Animated, View } from "react-native";
-import { CARDS, PEER_PROFILE, bareCard } from "@flocka/domain";
+import { CARDS, PEER_PROFILE, bareCard } from "@pocka/domain";
 import {
   Avatar,
   C,

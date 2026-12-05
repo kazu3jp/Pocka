@@ -1,15 +1,15 @@
-import { ApiClientError } from "@flocka/api-client";
+import { ApiClientError } from "@pocka/api-client";
 import { symmetricEncrypt } from "better-auth/crypto";
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { fresh, applySnapshot } from "@flocka/domain";
+import { fresh, applySnapshot } from "@pocka/domain";
 import { createAuthRuntime } from "./helpers/auth-runtime";
 
 function deletionLink(emails: { subject: string; text: string }[]) {
   const mail = emails
     .slice()
     .reverse()
-    .find((mail) => mail.subject === "Flocka：アカウント削除の確認");
+    .find((mail) => mail.subject === "Pocka：アカウント削除の確認");
   assert.ok(mail);
   const link = /https?:\/\/[^\s]+/.exec(mail.text)?.[0];
   assert.ok(link);
@@ -567,7 +567,7 @@ test("accounts without a completed profile can delete themselves, and missing pr
       (
         await f.auth(
           "/delete-user",
-          { callbackURL: "flocka://delete-account" },
+          { callbackURL: "pocka://delete-account" },
           a.cookie,
           a.ip,
         )
@@ -575,7 +575,7 @@ test("accounts without a completed profile can delete themselves, and missing pr
       200,
     );
     const message = f.emails.at(-1)!;
-    const token = /flocka:\/\/delete-account\?token=([^\s]+)/.exec(
+    const token = /pocka:\/\/delete-account\?token=([^\s]+)/.exec(
       message.text,
     )?.[1];
     assert.ok(token);
