@@ -10,7 +10,7 @@ function Loader({ size = 20 }: { size?: number }) {
 }
 
 /**
- * The launch cover: the welcome screen's brand (icon, Flocka, tagline) over a
+ * The launch cover: the welcome screen's brand (icon, Pocka, tagline) over a
  * spinner, the same through font loading, the session check and the deck
  * load, so the steps behind it never show. Screen readers hear `label`.
  * Before the fonts load, the words keep their place but stay invisible.
@@ -48,7 +48,7 @@ export function LaunchCover({
           }}
         >
           <T display size={30} style={{ lineHeight: 36 }}>
-            Flocka
+            Pocka
           </T>
           <T size={13} color={C.pale} style={{ fontFamily: F.bold }}>
             仲間の言葉で、強みが見つかる

@@ -1,6 +1,6 @@
 import React, { useState } from "react";
 import { Pressable, View } from "react-native";
-import type { Card } from "@flocka/domain";
+import type { Card } from "@pocka/domain";
 import { Btn, C, Sheet, StrengthCard, T } from "../../components/ui";
 import { useAppWidth } from "../../components/app-frame";
 import type { useShowcase } from "./use-showcase";

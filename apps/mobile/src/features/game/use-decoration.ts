@@ -5,7 +5,7 @@ import {
   isCardKey,
   type DecoData,
   type State,
-} from "@flocka/domain";
+} from "@pocka/domain";
 import { useConfirmation } from "../../components/pickers";
 import { useApp } from "../../store";
 import { useAction } from "../sync/use-action";

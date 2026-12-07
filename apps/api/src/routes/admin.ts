@@ -3,7 +3,7 @@ import {
   moderationCursorSchema,
   resolveModerationSchema,
   type ModerationCursor,
-} from "@flocka/domain";
+} from "@pocka/domain";
 import { ApiError, readJson, type ApiContext } from "../http";
 import { isAdmin } from "../services/admin";
 

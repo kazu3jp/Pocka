@@ -1,6 +1,6 @@
 import React from "react";
 import { Pressable, ScrollView, Text, View } from "react-native";
-import type { PRSegment } from "@flocka/domain";
+import type { PRSegment } from "@pocka/domain";
 import { PRCaret } from "./pr-caret";
 import { typedLength, useTypedShown, type TypedProgress } from "./use-typed-pr";
 import { C, F, T, OUTLINE } from "../../components/ui";

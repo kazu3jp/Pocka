@@ -2,7 +2,7 @@ import {
   LEGAL_DOCUMENTS,
   LEGAL_VERSION,
   type LegalTitle,
-} from "@flocka/domain";
+} from "@pocka/domain";
 import { View } from "react-native";
 import { C, S, T } from "../../components/ui";
 

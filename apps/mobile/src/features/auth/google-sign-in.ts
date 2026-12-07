@@ -16,8 +16,8 @@ function googleRedirectTargets(returnURL?: string) {
       errorCallbackURL: new URL("/auth", window.location.origin).href,
     };
   return {
-    callbackURL: returnURL ?? "flocka://",
-    errorCallbackURL: "flocka://auth",
+    callbackURL: returnURL ?? "pocka://",
+    errorCallbackURL: "pocka://auth",
   };
 }
 

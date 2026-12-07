@@ -1,5 +1,5 @@
 import { UserFacingError } from "../sync/user-facing-error";
-import type { RemoteExchange } from "@flocka/domain";
+import type { RemoteExchange } from "@pocka/domain";
 
 export type NearbyExchangeSignal = { code: string; exchangeId: string };
 

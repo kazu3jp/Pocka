@@ -1,4 +1,4 @@
-import { type RemoteExchange } from "@flocka/domain";
+import { type RemoteExchange } from "@pocka/domain";
 import { ApiError } from "../http";
 import { AccountsRepository, type AccountRow } from "./accounts";
 

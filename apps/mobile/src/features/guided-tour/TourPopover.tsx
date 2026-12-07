@@ -26,7 +26,7 @@ import {
 } from "./tour-geometry";
 import { isLastStep, stepAnnouncement, type TourStep } from "./tour-steps";
 
-const TOUR_TITLE = "Flockaの使い方";
+const TOUR_TITLE = "Pockaの使い方";
 
 /**
  * The card that explains one step and points at the cut-out. It is measured

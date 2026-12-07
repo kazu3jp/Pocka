@@ -152,7 +152,7 @@ export function AuthScreen({
         await getAuthClient().signUp.email({
           email: email.trim(),
           password,
-          name: "Flockaプレイヤー",
+          name: "Pockaプレイヤー",
           termsAccepted: agree,
         }),
       );
@@ -196,7 +196,7 @@ export function AuthScreen({
           redirectTo:
             Platform.OS === "web"
               ? new URL("/reset-password", window.location.origin).href
-              : "flocka://reset-password",
+              : "pocka://reset-password",
         }),
       );
       if (mounted.current)
@@ -310,7 +310,7 @@ export function AuthScreen({
           <View style={[S.row, { minHeight: 56 }]}>
             <Brand size={40} />
             <T display size={22}>
-              Flocka
+              Pocka
             </T>
             <T
               size={12}

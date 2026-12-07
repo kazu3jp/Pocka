@@ -1,5 +1,5 @@
 import { Hono } from "hono";
-import { cardSuggestionRequestSchema, prAiRequestSchema } from "@flocka/domain";
+import { cardSuggestionRequestSchema, prAiRequestSchema } from "@pocka/domain";
 import { readJson, type ApiContext } from "../http";
 import { suggestCard } from "../services/card-suggestion";
 import { generatePRAiDraft } from "../services/pr-ai-generation";

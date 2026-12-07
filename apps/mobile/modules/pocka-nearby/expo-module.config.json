@@ -1,0 +1,9 @@
+{
+  "platforms": ["apple", "android"],
+  "apple": {
+    "modules": ["PockaNearbyModule"]
+  },
+  "android": {
+    "modules": ["jp.kazu3.pocka.nearby.PockaNearbyModule"]
+  }
+}

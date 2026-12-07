@@ -1,6 +1,6 @@
 import React from "react";
 import { Pressable, ScrollView, View, useWindowDimensions } from "react-native";
-import { DECO, DECO_COLORS } from "@flocka/domain";
+import { DECO, DECO_COLORS } from "@pocka/domain";
 import {
   Board,
   Btn,

@@ -1,4 +1,4 @@
-import { ApiClientError } from "@flocka/api-client";
+import { ApiClientError } from "@pocka/api-client";
 type FeedbackAction = { label: string; fn: () => void };
 
 type UndoOptions = {

@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useRef } from "react";
 import { findNodeHandle, Platform, type View } from "react-native";
-import FlockaSecureInput from "../../modules/flocka-secure-input/src/FlockaSecureInputModule";
+import PockaSecureInput from "../../modules/pocka-secure-input/src/PockaSecureInputModule";
 
 /**
  * Keeps the password input inside the returned ref's view from showing the
@@ -11,10 +11,10 @@ import FlockaSecureInput from "../../modules/flocka-secure-input/src/FlockaSecur
 export function useHiddenPasswordCharacters(hidden: boolean) {
   const container = useRef<View>(null);
   const apply = useCallback(() => {
-    if (Platform.OS !== "android" || !FlockaSecureInput || !hidden) return;
+    if (Platform.OS !== "android" || !PockaSecureInput || !hidden) return;
     const tag = findNodeHandle(container.current);
     if (tag !== null)
-      void FlockaSecureInput.hideTypedCharacters(tag).catch(() => {});
+      void PockaSecureInput.hideTypedCharacters(tag).catch(() => {});
   }, [hidden]);
   useEffect(apply, [apply]);
   return { container, applyOnFocus: apply };

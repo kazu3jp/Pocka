@@ -21,7 +21,7 @@ import Svg, {
   Rect,
   Stop,
 } from "react-native-svg";
-import type { Card } from "@flocka/domain";
+import type { Card } from "@pocka/domain";
 import {
   C,
   F,

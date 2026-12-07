@@ -1,6 +1,6 @@
 import React from "react";
 import { Pressable, TextInput, View } from "react-native";
-import { PR_DRAFT_MAX_LENGTH } from "@flocka/domain";
+import { PR_DRAFT_MAX_LENGTH } from "@pocka/domain";
 import {
   Avatar,
   Board,

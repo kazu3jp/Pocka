@@ -19,7 +19,7 @@ import {
   LEGAL_VERSION,
   type Profile,
   type State,
-} from "@flocka/domain";
+} from "@pocka/domain";
 
 const REQUEST_TIMEOUT_MS = 15_000;
 /** The server waits up to 25 seconds for the model, so the client waits longer. */
@@ -56,7 +56,7 @@ export type SessionTransport = {
   cookie?: () => string | Promise<string>;
   credentials?: RequestCredentials;
 };
-export class FlockaApiClient {
+export class PockaApiClient {
   private readonly baseUrl: string;
   constructor(
     baseUrl: string,
@@ -141,7 +141,7 @@ export class FlockaApiClient {
         credentials: this.auth.credentials ?? "include",
         headers: {
           ...(this.auth.accountId
-            ? { "X-Flocka-Account": this.auth.accountId }
+            ? { "X-Pocka-Account": this.auth.accountId }
             : {}),
           ...(cookie !== undefined ? { Cookie: cookie } : {}),
           ...(body !== undefined ? { "Content-Type": contentType } : {}),

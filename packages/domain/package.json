@@ -1,6 +1,6 @@
 {
-  "name": "@flocka/domain",
-  "version": "1.0.1",
+  "name": "@pocka/domain",
+  "version": "1.1.0",
   "private": true,
   "main": "src/index.ts",
   "types": "src/index.ts",
